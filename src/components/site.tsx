@@ -1,0 +1,75 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { Container, Eyebrow } from "@/components/ui";
+import { isDemoMode, formatPrice, getDeveloper } from "@/lib/data";
+import { categoryLabels, statusLabels, type Project } from "@/lib/data/types";
+
+export function DemoBanner() {
+  if (!isDemoMode) return null;
+  return (
+    <div role="note" className="bg-gold px-4 py-2 text-center text-xs font-semibold text-charcoal">
+      SAMPLE DATA for design review. These projects, developers and prices are fictional. Never publish with demo mode on.
+    </div>
+  );
+}
+
+export function SectionHead({ eyebrow, title, children, light = false }: { eyebrow: string; title: ReactNode; children?: ReactNode; light?: boolean }) {
+  return (
+    <div className="mb-10 max-w-3xl">
+      <Eyebrow light={light}>{eyebrow}</Eyebrow>
+      <h2 className="mt-3 text-[clamp(30px,4vw,52px)] leading-[1.05]">{title}</h2>
+      {children && <p className={`mt-4 max-w-[60ch] text-[17px] leading-8 ${light ? "text-ivory/80" : "text-muted"}`}>{children}</p>}
+    </div>
+  );
+}
+
+export function PageHeader({ eyebrow, title, intro }: { eyebrow: string; title: ReactNode; intro?: ReactNode }) {
+  return (
+    <section className="bg-emerald text-ivory">
+      <Container className="py-14 lg:py-20">
+        <Eyebrow light>{eyebrow}</Eyebrow>
+        <h1 className="mt-4 max-w-4xl text-[clamp(36px,5.4vw,72px)] leading-[1.02]">{title}</h1>
+        {intro && <p className="mt-5 max-w-[62ch] text-lg leading-8 text-ivory/80">{intro}</p>}
+      </Container>
+    </section>
+  );
+}
+
+export function EmptyState({ title, children }: { title: string; children?: ReactNode }) {
+  return (
+    <div className="rounded-[22px] border border-dashed border-line bg-paper px-6 py-12 text-center">
+      <h3 className="text-2xl">{title}</h3>
+      {children && <div className="mx-auto mt-3 max-w-[54ch] text-[15px] leading-7 text-muted">{children}</div>}
+    </div>
+  );
+}
+
+export async function ProjectCard({ project: p }: { project: Project }) {
+  const dev = await getDeveloper(p.developerSlug);
+  const img = p.images[0];
+  return (
+    <article className="group relative flex flex-col overflow-hidden rounded-[22px] border border-line bg-paper">
+      <div className="relative aspect-[4/3] bg-emerald-soft">
+        {img ? (
+          <Image src={img.src} alt={img.alt} fill sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 92vw" className="object-cover" />
+        ) : (
+          <div className="grid h-full place-items-center text-xs uppercase tracking-[0.2em] text-ivory/60">Image awaited</div>
+        )}
+        <span className="absolute left-3 top-3 rounded-full bg-ivory px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-emerald">{categoryLabels[p.category]}</span>
+      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="text-[24px] leading-tight">
+          <Link href={`/projects/${p.slug}`} className="after:absolute after:inset-0 focus-visible:outline-offset-[-3px]">{p.name}</Link>
+        </h3>
+        <p className="mt-1 text-sm text-muted">{dev ? `By ${dev.name}` : ""}</p>
+        <p className="mt-3 text-sm">{p.locality}, {p.city}</p>
+        <p className="mt-1 text-sm text-muted">{p.configurations.join(" · ")}</p>
+        <div className="mt-auto flex items-end justify-between gap-3 pt-5">
+          <p className="font-display text-xl tabular-nums">{formatPrice(p)}</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-gold-ink">{statusLabels[p.status]}</p>
+        </div>
+      </div>
+    </article>
+  );
+}

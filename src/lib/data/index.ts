@@ -1,0 +1,80 @@
+import { demoDevelopers, demoProjects } from "./fixtures";
+import type { Category, City, Developer, Project, ProjectStatus } from "./types";
+
+/**
+ * Single door to project data. Milestone 3 swaps the inside of these functions
+ * for Supabase queries; the pages do not change.
+ * With no data source configured, everything is empty on purpose.
+ */
+export const isDemoMode = process.env.DEMO_DATA === "true";
+
+const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+async function allDevelopers(): Promise<Developer[]> {
+  return (isDemoMode ? demoDevelopers : []).filter((d) => d.partnershipConfirmed);
+}
+async function allProjects(): Promise<Project[]> {
+  const devs = new Set((await allDevelopers()).map((d) => d.slug));
+  return (isDemoMode ? demoProjects : []).filter((p) => devs.has(p.developerSlug));
+}
+
+export type ProjectFilters = {
+  q?: string; city?: string; locality?: string; developer?: string; category?: Category;
+  config?: string; min?: number; max?: number; status?: ProjectStatus; possession?: string;
+  sort?: "featured" | "price-asc" | "price-desc" | "name" | "updated"; page?: number;
+};
+export const PAGE_SIZE = 12;
+
+export async function searchProjects(f: ProjectFilters) {
+  const has = (a: string, b?: string) => !b || a.toLowerCase().includes(b.toLowerCase());
+  let list = (await allProjects()).filter(
+    (p) =>
+      (!f.q || [p.name, p.city, p.locality].some((x) => has(x, f.q))) &&
+      (!f.city || slugify(p.city) === f.city) &&
+      has(p.locality, f.locality) &&
+      (!f.developer || p.developerSlug === f.developer) &&
+      (!f.category || p.category === f.category) &&
+      (!f.config || p.configurations.some((c) => has(c, f.config))) &&
+      (!f.status || p.status === f.status) &&
+      has(p.possession ?? "", f.possession) &&
+      // A project with no published price is kept: "price on request" is not "too expensive".
+      (f.min === undefined || p.priceMax === undefined && p.priceMin === undefined || (p.priceMax ?? p.priceMin ?? 0) >= f.min) &&
+      (f.max === undefined || p.priceMin === undefined || p.priceMin <= f.max),
+  );
+  const sort = f.sort ?? "featured";
+  list = [...list].sort((a, b) =>
+    sort === "price-asc" ? (a.priceMin ?? Infinity) - (b.priceMin ?? Infinity)
+    : sort === "price-desc" ? (b.priceMin ?? -1) - (a.priceMin ?? -1)
+    : sort === "name" ? a.name.localeCompare(b.name)
+    : sort === "updated" ? b.lastVerified.localeCompare(a.lastVerified)
+    : Number(b.featured) - Number(a.featured) || a.name.localeCompare(b.name),
+  );
+  const page = Math.max(1, f.page ?? 1);
+  return { total: list.length, page, pages: Math.max(1, Math.ceil(list.length / PAGE_SIZE)), items: list.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE) };
+}
+
+export const getProject = async (slug: string) => (await allProjects()).find((p) => p.slug === slug);
+export const getFeatured = async () => (await allProjects()).filter((p) => p.featured);
+export const getProjectsByCategory = async (c: Category) => (await allProjects()).filter((p) => p.category === c);
+export const getDevelopers = allDevelopers;
+export const getDeveloper = async (slug: string) => (await allDevelopers()).find((d) => d.slug === slug);
+export const getDeveloperProjects = async (slug: string) => (await allProjects()).filter((p) => p.developerSlug === slug);
+export const getSimilar = async (p: Project) =>
+  (await allProjects()).filter((x) => x.slug !== p.slug && (x.city === p.city || x.category === p.category)).slice(0, 3);
+
+/** Only cities that really have at least one published project. No empty city pages. */
+export async function getCities(): Promise<City[]> {
+  const counts = new Map<string, number>();
+  for (const p of await allProjects()) counts.set(p.city, (counts.get(p.city) ?? 0) + 1);
+  return [...counts].map(([name, projectCount]) => ({ slug: slugify(name), name, projectCount })).sort((a, b) => a.name.localeCompare(b.name));
+}
+export const getCity = async (slug: string) => (await getCities()).find((c) => c.slug === slug);
+export const cityProjects = async (slug: string) => (await allProjects()).filter((p) => slugify(p.city) === slug);
+
+export function formatPrice(p: Project) {
+  const f = (n: number) => (n >= 1e7 ? `₹${+(n / 1e7).toFixed(2)} Cr` : `₹${+(n / 1e5).toFixed(1)} Lakh`);
+  if (p.priceMin && p.priceMax) return `${f(p.priceMin)} – ${f(p.priceMax)}`;
+  if (p.priceMin) return `From ${f(p.priceMin)}`;
+  return "Price on request";
+}
+export { slugify };
