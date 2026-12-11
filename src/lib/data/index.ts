@@ -1,21 +1,25 @@
 import { demoDevelopers, demoProjects } from "./fixtures";
+import { supabaseConfigured } from "@/lib/supabase/config";
+import { dbDevelopers, dbProjects } from "./supabase";
 import type { Category, City, Developer, Project, ProjectStatus } from "./types";
 
 /**
- * Single door to project data. Milestone 3 swaps the inside of these functions
- * for Supabase queries; the pages do not change.
+ * Single door to project data. Reads from Supabase when connected (see ./supabase.ts); the pages do not change.
  * With no data source configured, everything is empty on purpose.
  */
 export const isDemoMode = process.env.DEMO_DATA === "true";
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
+// Demo mode wins (design review). Otherwise the database, if connected. Otherwise empty.
 async function allDevelopers(): Promise<Developer[]> {
-  return (isDemoMode ? demoDevelopers : []).filter((d) => d.partnershipConfirmed);
+  const list = isDemoMode ? demoDevelopers : supabaseConfigured ? await dbDevelopers() : [];
+  return list.filter((d) => d.partnershipConfirmed);
 }
 async function allProjects(): Promise<Project[]> {
   const devs = new Set((await allDevelopers()).map((d) => d.slug));
-  return (isDemoMode ? demoProjects : []).filter((p) => devs.has(p.developerSlug));
+  const list = isDemoMode ? demoProjects : supabaseConfigured ? await dbProjects() : [];
+  return list.filter((p) => devs.has(p.developerSlug));
 }
 
 export type ProjectFilters = {

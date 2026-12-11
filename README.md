@@ -77,3 +77,11 @@ docs/                 plans and decisions
 ## Documents
 
 `docs/SRS.md` · `docs/ARCHITECTURE.md` · `docs/DATABASE.md` · `docs/DESIGN_SYSTEM.md` · `docs/SECURITY.md` · `docs/PERFORMANCE.md` · `docs/DEPLOYMENT.md` · `docs/COST_ESTIMATE.md`
+
+
+## Milestone 3: backend and admin
+
+- Follow `supabase/README.md` once to create the free database and your owner login.
+- Then open `/admin` to sign in, add developers and projects, and upload images. Nothing appears on the public site until a developer is marked *Authorised* and a project is *Published*.
+- Enquiry forms still do not save anything (Milestone 4).
+- Free Supabase has no automatic backups and pauses after a week of inactivity. Export your data regularly until you move to a paid plan.
