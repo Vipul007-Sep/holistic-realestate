@@ -20,6 +20,8 @@ async function finish({ raw, parsed, kind }: ReturnType<typeof run>): Promise<Fo
   const result = await saveEnquiry(kind, parsed.data);
   if (result === "saved") return { status: "success", message: "Thank you. We have your details and will contact you shortly." };
   if (result === "demo-not-saved") return { status: "success", message: "Demo mode: this looks like a real success message, but nothing was saved." };
+  if (result === "too-many") return { status: "error", message: "We have already received several enquiries from this number. We will contact you soon.", values: raw };
+  if (result === "failed") return { status: "error", message: "Something went wrong and we could not save this. Please use WhatsApp or call us.", values: raw };
   return {
     status: "error",
     message: "Online enquiries are not switched on yet, so we have not received this. Please use WhatsApp or call us instead.",

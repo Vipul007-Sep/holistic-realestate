@@ -85,3 +85,10 @@ docs/                 plans and decisions
 - Then open `/admin` to sign in, add developers and projects, and upload images. Nothing appears on the public site until a developer is marked *Authorised* and a project is *Published*.
 - Enquiry forms still do not save anything (Milestone 4).
 - Free Supabase has no automatic backups and pauses after a week of inactivity. Export your data regularly until you move to a paid plan.
+
+## Milestone 4: CRM
+
+- Run `supabase/migrations/0002_crm.sql` in the Supabase SQL Editor (after 0001).
+- Website enquiries now save as leads. Open `/admin/leads` to see them, call or WhatsApp the person, add notes, set follow-ups, schedule site visits and track bookings.
+- Owner only: commission tracking and **Download backup (CSV)** on the Leads page. Free Supabase has no automatic backups, so download this regularly.
+- Customer phone numbers and messages are personal data. Keep the admin password strong and never share it.

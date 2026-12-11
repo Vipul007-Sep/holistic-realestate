@@ -11,6 +11,8 @@ export default async function Dashboard({ searchParams }: PageProps<"/admin">) {
   };
   const [devs, projects] = await Promise.all([count("developers"), count("projects")]);
   const { count: published } = await supabase.from("projects").select("id", { count: "exact", head: true }).eq("publish_status", "published").is("archived_at", null);
+  const { count: newLeads } = await supabase.from("leads").select("id", { count: "exact", head: true }).eq("status", "new").is("archived_at", null);
+  const { count: due } = await supabase.from("follow_ups").select("id", { count: "exact", head: true }).is("done_at", null).lte("due_at", new Date().toISOString());
   return (
     <>
       <h1 className="text-4xl">Dashboard</h1>
@@ -20,7 +22,10 @@ export default async function Dashboard({ searchParams }: PageProps<"/admin">) {
         <Card><p className="text-sm text-muted">Projects</p><p className="font-display text-4xl">{projects}</p><Link className="text-sm underline" href="/admin/projects">Manage</Link></Card>
         <Card><p className="text-sm text-muted">Live on the website</p><p className="font-display text-4xl">{published ?? 0}</p></Card>
       </div>
-      <p className="mt-8 max-w-[60ch] text-sm text-muted">Leads, follow-ups, site visits and commissions arrive in Milestone 4.</p>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <Card><p className="text-sm text-muted">New leads waiting</p><p className="font-display text-4xl">{newLeads ?? 0}</p><Link className="text-sm underline" href="/admin/leads?status=new">Open</Link></Card>
+        <Card><p className="text-sm text-muted">Follow-ups due or overdue</p><p className="font-display text-4xl">{due ?? 0}</p><Link className="text-sm underline" href="/admin/follow-ups">Open</Link></Card>
+      </div>
     </>
   );
 }

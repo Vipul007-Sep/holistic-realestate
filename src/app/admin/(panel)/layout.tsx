@@ -15,6 +15,8 @@ export default async function PanelLayout({ children }: LayoutProps<"/admin">) {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 text-sm">
           <Link href="/admin" className="font-display text-lg">Holistic · Admin</Link>
           <nav className="flex gap-4" aria-label="Admin">
+            <Link href="/admin/leads">Leads</Link>
+            <Link href="/admin/follow-ups">Follow-ups</Link>
             <Link href="/admin/projects">Projects</Link>
             <Link href="/admin/developers">Developers</Link>
           </nav>

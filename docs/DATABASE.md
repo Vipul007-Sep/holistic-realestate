@@ -61,3 +61,13 @@ The free Supabase plan has no automatic backups. See `docs/COST_ESTIMATE.md`.
 ## How the rules were tested (Milestone 3)
 
 The migration was run on a local PostgreSQL 16 with stand-ins for Supabase's login and storage. Checked: a visitor sees only published projects of authorised developers; a visitor cannot read staff or audit data or write anything; a sales user can read but not change projects and cannot promote themselves; the owner can write and the audit log fills automatically. **Not yet tested on a real Supabase project, and storage rules are not tested.**
+
+## Milestone 4: CRM tables (built)
+
+`supabase/migrations/0002_crm.sql` adds leads, lead_activities, follow_ups, site_visits, bookings and commission_records.
+
+- The public website can only **add** a new lead (status "new", unassigned, consent recorded). It cannot read, change or assign anything.
+- A phone number can submit at most 3 enquiries per hour (database-level spam brake).
+- Sales staff see and update only leads assigned to them and cannot reassign or edit identity fields. Admins and the owner see all leads and create bookings. **Commission is owner-only.**
+- Lead, booking and commission changes are written to the audit log.
+- Tested on local PostgreSQL 16 (visitor, sales, admin and owner cases). Not yet tested on real Supabase.
