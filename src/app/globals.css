@@ -1,0 +1,73 @@
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/bodoni-moda/wght.css";
+@import "@fontsource-variable/bodoni-moda/wght-italic.css";
+
+/*
+  Holistic Realestate design tokens (Concept B, "Emerald Signature").
+  Change a colour or font here and the whole site follows.
+  See docs/DESIGN_SYSTEM.md for how each token is used.
+*/
+@theme {
+  --color-emerald: #063d32;
+  --color-emerald-deep: #04281f;
+  --color-emerald-soft: #0e5543;
+  --color-gold: #c5a15b;
+  --color-gold-ink: #7a5c1c; /* gold dark enough for small text on ivory */
+  --color-ivory: #f5f0e6;
+  --color-ivory-2: #eae2d0;
+  --color-paper: #fffbf1;
+  --color-charcoal: #17231f;
+  --color-muted: #55645b;
+  --color-line: rgb(23 35 31 / 0.16);
+  --color-whatsapp: #1fa855;
+
+  --font-display: "Bodoni Moda Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-arch: 999px 999px 18px 18px;
+  --radius-card: 22px;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  background: var(--color-ivory);
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
