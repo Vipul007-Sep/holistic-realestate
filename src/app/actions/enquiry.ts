@@ -14,7 +14,7 @@ async function finish({ raw, parsed, kind }: ReturnType<typeof run>): Promise<Fo
     const errors: Record<string, string> = {};
     for (const i of parsed.error.issues) errors[String(i.path[0])] ??= i.message;
     // A filled spam trap gets a quiet generic message.
-    if (errors.website) return { status: "error", message: "We could not send this form. Please try again." };
+    if (errors.hp_field) return { status: "error", message: "We could not send this form. Please try again." };
     return { status: "error", message: "Please check the highlighted fields.", errors, values: raw };
   }
   const result = await saveEnquiry(kind, parsed.data as Record<string, unknown>);

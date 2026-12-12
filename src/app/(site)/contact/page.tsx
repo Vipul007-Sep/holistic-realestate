@@ -19,7 +19,7 @@ export default function ContactPage() {
       <Container className="grid gap-12 py-14 lg:grid-cols-[1fr_520px]">
         <div>
           <dl className="space-y-5">{rows.filter(([, v]) => v).map(([k, v, h]) => (<div key={k}><dt className="text-xs font-semibold uppercase tracking-wider text-gold-ink">{k}</dt><dd className="mt-1 text-xl">{h ? <a className="underline" href={h}>{v}</a> : v}</dd></div>))}</dl>
-          {!any && <p className="text-muted">Contact details have not been set yet. They are configured in the admin settings.</p>}
+          {!any && <p className="text-muted">Phone and email details are coming soon. Please use the enquiry form.</p>}
           {site.whatsapp && <ButtonLink href={whatsappLink()} variant="gold" className="mt-8">Chat on WhatsApp</ButtonLink>}
         </div>
         <div className="rounded-[22px] border border-line bg-paper p-6"><EnquiryForm /></div>

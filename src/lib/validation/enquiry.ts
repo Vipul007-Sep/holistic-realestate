@@ -12,7 +12,7 @@ export const customerEnquirySchema = z.object({
   project: z.string().max(120).optional(),
   preferredDate: z.string().max(40).optional(),
   consent: z.literal("on", { message: "Please tick the consent box so we can contact you" }),
-  website: z.string().max(0), // hidden spam trap: humans leave it empty
+  hp_field: z.string().max(0), // hidden spam trap: humans leave it empty
 });
 
 export const partnerEnquirySchema = z.object({
@@ -24,7 +24,7 @@ export const partnerEnquirySchema = z.object({
   requirements: z.string().trim().max(1000).optional(),
   message: z.string().trim().max(1500).optional(),
   consent: z.literal("on", { message: "Please tick the consent box so we can contact you" }),
-  website: z.string().max(0),
+  hp_field: z.string().max(0),
 });
 
 export type FormState = { status: "idle" | "success" | "error"; message?: string; errors?: Record<string, string>; values?: Record<string, string> };
