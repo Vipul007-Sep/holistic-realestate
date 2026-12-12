@@ -5,11 +5,19 @@
  * (see .env.example) and, from Milestone 3, from the Admin > Settings page.
  * Until a value is set, the website shows a neutral fallback and never a fake number.
  */
+/** Accepts "example.com" or "https://example.com/" and always returns a valid https address (or localhost when unset). */
+function normaliseUrl(v?: string) {
+  const t = (v ?? "").trim().replace(/\/+$/, "");
+  if (!t) return "http://localhost:3000";
+  const full = /^https?:\/\//i.test(t) ? t : `https://${t}`;
+  try { return new URL(full).origin; } catch { return "http://localhost:3000"; }
+}
+
 export const site = {
   name: "Holistic Realestate",
   tagline: "Real estate channel partner and property advisory",
   role: "Holistic Realestate is a channel partner. It is not the developer of the projects it markets.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: normaliseUrl(process.env.NEXT_PUBLIC_SITE_URL),
   phone: process.env.NEXT_PUBLIC_CONTACT_PHONE ?? "",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
   /** Digits only with country code, for example 919876543210 */
