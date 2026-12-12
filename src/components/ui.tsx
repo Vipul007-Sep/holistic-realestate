@@ -95,7 +95,7 @@ export function ArchFrame({
   return (
     <div className={`relative aspect-[3/4] overflow-hidden bg-emerald-soft ${radius} ${className}`}>
       {src ? (
-        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+        <Image src={src} alt={alt} unoptimized={src.startsWith("http")} fill sizes={sizes} priority={priority} className="object-cover" />
       ) : (
         <div role="img" aria-label={alt} className="grid h-full w-full place-items-center text-xs uppercase tracking-[0.2em] text-ivory/90">
           Image placeholder

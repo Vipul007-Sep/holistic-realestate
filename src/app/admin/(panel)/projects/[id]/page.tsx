@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/admin/auth";
-import { archiveProject, deleteMedia, saveProject, uploadMedia } from "../../../actions";
+import { archiveProject, deleteMedia, saveProject } from "../../../actions";
+import { UploadForm } from "./UploadForm";
 import { Button } from "@/components/ui";
 import { Card, Check, Field, Notice, Select } from "../../../fields";
 import { mediaUrl } from "@/lib/supabase/config";
@@ -54,7 +55,7 @@ export default async function EditProject({ params, searchParams }: PageProps<"/
       {!isNew && (
         <section className="mt-10" aria-labelledby="media-h">
           <h2 id="media-h" className="text-2xl">Images</h2>
-          <p className="mt-1 text-sm text-muted">JPG, PNG or WebP, up to 4 MB. Mark artist impressions honestly. Only upload images the developer has authorised.</p>
+          <p className="mt-1 text-sm text-muted">JPG, PNG or WebP. Photos are shrunk automatically to about 1600 px before upload. Mark artist impressions honestly. Only upload images the developer has authorised.</p>
           <ul className="mt-4 grid gap-4 sm:grid-cols-3">
             {(media ?? []).map((m) => (
               <li key={m.id} className="rounded-xl bg-paper p-3 ring-1 ring-line">
@@ -65,13 +66,7 @@ export default async function EditProject({ params, searchParams }: PageProps<"/
               </li>
             ))}
           </ul>
-          <form action={uploadMedia} className="mt-4 grid gap-3 rounded-[var(--radius-card)] bg-paper p-5 ring-1 ring-line sm:grid-cols-3">
-            <input type="hidden" name="project_id" value={id} />
-            <div><label htmlFor="file" className="block text-sm font-semibold">Image</label><input id="file" name="file" type="file" accept="image/jpeg,image/png,image/webp" required className="mt-1 text-sm" /></div>
-            <Select label="Type" name="kind" options={[["photo", "Real photo"], ["artist-impression", "Artist impression"], ["floor-plan", "Floor plan"]]} />
-            <Field label="Describe the image" name="alt" required />
-            <div className="sm:col-span-3"><Button type="submit" size="sm">Upload</Button></div>
-          </form>
+          <UploadForm projectId={id} />
           <form action={archiveProject} className="mt-8">
             <input type="hidden" name="id" value={id} />
             <input type="hidden" name="restore" value={p!.archived_at ? "1" : "0"} />
