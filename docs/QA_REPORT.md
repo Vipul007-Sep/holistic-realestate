@@ -36,3 +36,14 @@ Date: 12 Dec 2026. Everything below was run on the code in this branch. "Not don
 - **Real-world speed** untested until the site is deployed.
 - Supabase dashboard: leaked-password protection is off (may need a paid plan). Free plan has no automatic backups.
 - Legal pages (privacy, terms) are placeholders and need review by a lawyer before launch.
+
+## Live site test (12 Dec 2026, PageSpeed Insights, https://holistic-realestate.vipuldixit0007.workers.dev/, home page only)
+
+| Device | Performance | Accessibility | Best practices | SEO | FCP | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|---|
+| Mobile (Moto G Power, slow 4G) | 100 | 100 | 96 | 100 | 0.9 s | 0.9 s | 0 ms | 0.01 |
+| Desktop | 100 | 100 | 96 | 100 | 0.2 s | 0.2 s | 0 ms | 0.004 |
+
+- These are lab results for one page with no project photos yet. "No Data" for real-user figures (the site is new).
+- Best practices 96: a failed image request (400), no CSP, and HSTS missing at test time. Logo loading and a one-day HSTS header were fixed afterwards (not yet re-tested on the live site).
+- Still to test: project pages with real photos, and the Cloudflare image optimiser for photos stored in Supabase.

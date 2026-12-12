@@ -14,7 +14,7 @@ export function SiteFooter() {
           <div>
             {/* The logo is dark green, so it sits on an ivory plate. It is never recoloured. */}
             <div className="inline-block rounded-xl bg-ivory px-[18px] py-3.5">
-              <Image src="/brand/logo-horizontal.png" alt="Holistic Realestate" width={1025} height={234} className="h-12 w-auto" />
+              <Image src="/brand/logo-horizontal.png" alt="Holistic Realestate" width={1025} height={234} unoptimized className="h-12 w-auto" />
             </div>
             <p className="mt-5 max-w-[34ch] text-[14.5px] leading-7 text-ivory/80">
               {site.tagline}. We introduce buyers to projects by independent developers.
