@@ -21,7 +21,7 @@ export default async function CityPage(props: PageProps<"/locations/[city]">) {
       <Eyebrow>Location</Eyebrow>
       <h1 className="mb-3 mt-3 text-[clamp(34px,5vw,64px)] leading-[1.02]">Projects in {c.name}</h1>
       <p className="mb-10 text-muted">Available here: {cats.join(", ")}.</p>
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{projects.map((p) => <ProjectCard key={p.slug} project={p} />)}</div>
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{projects.map((p) => <ProjectCard key={p.slug} project={p} level={2} />)}</div>
     </Container>
   );
 }

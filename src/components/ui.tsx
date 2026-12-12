@@ -97,7 +97,7 @@ export function ArchFrame({
       {src ? (
         <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
       ) : (
-        <div role="img" aria-label={alt} className="grid h-full w-full place-items-center text-xs uppercase tracking-[0.2em] text-ivory/60">
+        <div role="img" aria-label={alt} className="grid h-full w-full place-items-center text-xs uppercase tracking-[0.2em] text-ivory/90">
           Image placeholder
         </div>
       )}

@@ -78,7 +78,7 @@ export default async function ProjectsPage(props: PageProps<"/projects">) {
               <EmptyState title="Projects are being added">We only publish a project after its details are confirmed with the developer. If you are looking for something specific, contact us and we will advise you directly.</EmptyState>
             )
           ) : (
-            <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">{items.map((p) => <ProjectCard key={p.slug} project={p} />)}</div>
+            <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">{items.map((p) => <ProjectCard key={p.slug} project={p} level={2} />)}</div>
           )}
           {pages > 1 && (
             <nav aria-label="Pagination" className="mt-10 flex items-center justify-center gap-4 text-sm font-semibold">

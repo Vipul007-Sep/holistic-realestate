@@ -20,7 +20,8 @@
   --color-charcoal: #17231f;
   --color-muted: #55645b;
   --color-line: rgb(23 35 31 / 0.16);
-  --color-whatsapp: #1fa855;
+  --color-whatsapp: #1fa855; /* decorative fills only */
+  --color-whatsapp-ink: #0b6b33; /* green text: 6:1 on ivory */
 
   --font-display: "Bodoni Moda Variable", Georgia, "Times New Roman", serif;
   --font-sans: "Manrope Variable", system-ui, -apple-system, "Segoe UI", sans-serif;

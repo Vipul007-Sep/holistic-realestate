@@ -6,7 +6,7 @@ import { Gallery } from "@/components/Gallery";
 import { ProjectCard, SectionHead } from "@/components/site";
 import { ButtonLink, Container, Eyebrow } from "@/components/ui";
 import { site, whatsappLink } from "@/config/site";
-import { formatPrice, getDeveloper, getProject, getSimilar, slugify } from "@/lib/data";
+import { formatPrice, getDeveloper, getProject, getSimilar, safeUrl, slugify } from "@/lib/data";
 import { categoryLabels, statusLabels } from "@/lib/data/types";
 
 export async function generateMetadata(props: PageProps<"/projects/[slug]">): Promise<Metadata> {
@@ -36,7 +36,7 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs).replace(/</g, "\\u003c") }} />
       <Container className="py-8">
         <nav aria-label="Breadcrumb" className="mb-5 text-sm text-muted"><Link href="/projects" className="underline">Projects</Link> / {p.name}</nav>
         <Eyebrow>{categoryLabels[p.category]} · {p.city}</Eyebrow>
@@ -70,15 +70,15 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
           {p.amenities.length > 0 && (<section aria-labelledby="amen"><h2 id="amen" className="text-3xl">Amenities</h2>
             <ul className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">{p.amenities.map((a) => <li key={a} className="border-b border-line py-2 text-[15px]">{a}</li>)}</ul></section>)}
 
-          {p.videoUrl && (<section aria-labelledby="vid"><h2 id="vid" className="text-3xl">Video walkthrough</h2>
+          {safeUrl(p.videoUrl) && (<section aria-labelledby="vid"><h2 id="vid" className="text-3xl">Video walkthrough</h2>
             {/* preload="none": nothing downloads until the visitor presses play. */}
-            <video controls preload="none" playsInline className="mt-4 aspect-video w-full rounded-[22px] bg-charcoal"><source src={p.videoUrl} /></video></section>)}
+            <video controls preload="none" playsInline className="mt-4 aspect-video w-full rounded-[22px] bg-charcoal"><source src={safeUrl(p.videoUrl)} /></video></section>)}
 
           {(p.floorPlans?.length || p.brochureUrl) && (<section aria-labelledby="docs"><h2 id="docs" className="text-3xl">Floor plans and brochure</h2>
             <ul className="mt-4 space-y-2">{p.floorPlans?.map((f) => <li key={f.url}><a className="underline" href={f.url}>{f.label}</a></li>)}{p.brochureUrl && <li><a className="underline" href={p.brochureUrl}>Download brochure</a></li>}</ul></section>)}
 
           <section aria-labelledby="loc"><h2 id="loc" className="text-3xl">Location and approvals</h2>
-            <p className="mt-3">{p.locality}, {p.city}.{p.mapUrl && <> <a className="underline" href={p.mapUrl} target="_blank" rel="noopener noreferrer">View on map</a>.</>}</p>
+            <p className="mt-3">{p.locality}, {p.city}.{safeUrl(p.mapUrl) && <> <a className="underline" href={safeUrl(p.mapUrl)} target="_blank" rel="noopener noreferrer">View on map</a>.</>}</p>
             <p className="mt-3 text-[15px] leading-7">
               {p.reraNumber ? <>RERA registration (as provided by the developer): <strong className="tabular-nums">{p.reraNumber}</strong>. Please verify it on your state&apos;s RERA website before booking.</> : "RERA registration details have not been provided for this listing yet. Ask us, and verify on your state's RERA website before booking."}
             </p>
@@ -95,7 +95,7 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
           <p className="mb-5 mt-2 text-sm text-muted">Tell us how to reach you. We will respond with current availability.</p>
           <EnquiryForm kind="project" project={p.name} />
           <div className="mt-5 grid gap-3">
-            <ButtonLink href={whatsappLink(`Hello, I am interested in ${p.name} (${p.city}). Please share details.`)} variant="outline" className="border-whatsapp text-whatsapp">WhatsApp enquiry</ButtonLink>
+            <ButtonLink href={whatsappLink(`Hello, I am interested in ${p.name} (${p.city}). Please share details.`)} variant="outline" className="border-whatsapp-ink text-whatsapp-ink">WhatsApp enquiry</ButtonLink>
             <ButtonLink href="#visit" variant="outline">Request a site visit</ButtonLink>
           </div>
         </aside>

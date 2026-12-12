@@ -8,9 +8,9 @@ import { categoryLabels, statusLabels, type Project } from "@/lib/data/types";
 export function DemoBanner() {
   if (!isDemoMode) return null;
   return (
-    <div role="note" className="bg-gold px-4 py-2 text-center text-xs font-semibold text-charcoal">
+    <section aria-label="Sample data notice" className="bg-gold px-4 py-2 text-center text-xs font-semibold text-charcoal">
       SAMPLE DATA for design review. These projects, developers and prices are fictional. Never publish with demo mode on.
-    </div>
+    </section>
   );
 }
 
@@ -45,7 +45,8 @@ export function EmptyState({ title, children }: { title: string; children?: Reac
   );
 }
 
-export async function ProjectCard({ project: p }: { project: Project }) {
+export async function ProjectCard({ project: p, level = 3 }: { project: Project; level?: 2 | 3 }) {
+  const Heading = level === 2 ? "h2" : "h3";
   const dev = await getDeveloper(p.developerSlug);
   const img = p.images[0];
   return (
@@ -54,14 +55,14 @@ export async function ProjectCard({ project: p }: { project: Project }) {
         {img ? (
           <Image src={img.src} alt={img.alt} fill sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 92vw" className="object-cover" />
         ) : (
-          <div className="grid h-full place-items-center text-xs uppercase tracking-[0.2em] text-ivory/60">Image awaited</div>
+          <div className="grid h-full place-items-center text-xs uppercase tracking-[0.2em] text-ivory/90">Image awaited</div>
         )}
         <span className="absolute left-3 top-3 rounded-full bg-ivory px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-emerald">{categoryLabels[p.category]}</span>
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-[24px] leading-tight">
+        <Heading className="text-[24px] leading-tight">
           <Link href={`/projects/${p.slug}`} className="after:absolute after:inset-0 focus-visible:outline-offset-[-3px]">{p.name}</Link>
-        </h3>
+        </Heading>
         <p className="mt-1 text-sm text-muted">{dev ? `By ${dev.name}` : ""}</p>
         <p className="mt-3 text-sm">{p.locality}, {p.city}</p>
         <p className="mt-1 text-sm text-muted">{p.configurations.join(" · ")}</p>

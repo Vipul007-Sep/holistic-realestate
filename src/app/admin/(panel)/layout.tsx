@@ -24,7 +24,7 @@ export default async function PanelLayout({ children }: LayoutProps<"/admin">) {
           <form action={signOut}><Button type="submit" variant="outlineLight" size="sm">Sign out</Button></form>
         </div>
       </header>
-      <div className="mx-auto max-w-6xl px-4 py-8">{children}</div>
+      <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
     </div>
   );
 }

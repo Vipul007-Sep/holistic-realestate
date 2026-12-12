@@ -18,7 +18,7 @@ export function Gallery({ images, name }: { images: ProjectImage[]; name: string
   return (
     <>
       <div className="grid gap-3 md:grid-cols-[2fr_1fr]">
-        <button type="button" onClick={() => open(0)} aria-label={`Open gallery for ${name}`} className="relative block aspect-[16/10] w-full overflow-hidden rounded-[22px] bg-emerald-soft">
+        <button type="button" onClick={() => open(0)} aria-label={`${label(images[0])}. Open gallery for ${name}`} className="relative block aspect-[16/10] w-full overflow-hidden rounded-[22px] bg-emerald-soft">
           <Image src={images[0].src} alt={images[0].alt} fill priority sizes="(min-width:1024px) 60vw, 100vw" className="object-cover" />
           <span className="absolute bottom-3 left-3 rounded-full bg-ivory/95 px-3 py-1 text-[11px] font-semibold">{label(images[0])}</span>
         </button>

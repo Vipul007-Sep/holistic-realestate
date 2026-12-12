@@ -68,7 +68,7 @@ export async function saveProject(formData: FormData) {
   redirect(`/admin/projects/${data.id}?saved=1`);
 }
 
-export async function archive(table: "developers" | "projects", formData: FormData) {
+async function archiveRow(table: "developers" | "projects", formData: FormData) {
   const { supabase } = await requireStaff("admin");
   const id = str(formData, "id");
   const restore = str(formData, "restore") === "1";
@@ -76,14 +76,16 @@ export async function archive(table: "developers" | "projects", formData: FormDa
   revalidatePath(`/admin/${table}`);
   redirect(`/admin/${table}`);
 }
-export const archiveDeveloper = archive.bind(null, "developers");
-export const archiveProject = archive.bind(null, "projects");
+// Each public action is fixed to one table. A browser can never choose the table.
+export async function archiveDeveloper(formData: FormData) { return archiveRow("developers", formData); }
+export async function archiveProject(formData: FormData) { return archiveRow("projects", formData); }
 
 const ALLOWED = new Map([["image/jpeg", "jpg"], ["image/png", "png"], ["image/webp", "webp"]]);
 
 export async function uploadMedia(formData: FormData) {
   const { supabase } = await requireStaff("admin");
   const projectId = str(formData, "project_id");
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(projectId)) return back("/admin/projects", "Invalid project");
   const here = `/admin/projects/${projectId}`;
   const file = formData.get("file");
   if (!(file instanceof File) || file.size === 0) return back(here, "Choose an image file first");

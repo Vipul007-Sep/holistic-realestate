@@ -15,7 +15,7 @@ export default async function Login({ searchParams }: PageProps<"/admin/login">)
   const sp = await searchParams;
   const err = typeof sp.error === "string" ? messages[sp.error] : undefined;
   return (
-    <Container className="grid min-h-screen place-items-center py-16">
+    <main><Container className="grid min-h-screen place-items-center py-16">
       <form action={signIn} className="w-full max-w-sm rounded-[var(--radius-card)] bg-paper p-8 shadow-sm ring-1 ring-line">
         <h1 className="text-3xl">Staff sign in</h1>
         <p className="mt-2 text-sm text-muted">Private area for the Holistic Realestate team.</p>
@@ -27,6 +27,6 @@ export default async function Login({ searchParams }: PageProps<"/admin/login">)
         <input id="password" name="password" type="password" required autoComplete="current-password" className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2.5" />
         <Button type="submit" className="mt-6 w-full">Sign in</Button>
       </form>
-    </Container>
+    </Container></main>
   );
 }

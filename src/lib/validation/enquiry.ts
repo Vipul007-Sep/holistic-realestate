@@ -11,7 +11,7 @@ export const customerEnquirySchema = z.object({
   kind: z.enum(["general", "project", "site-visit"]),
   project: z.string().max(120).optional(),
   preferredDate: z.string().max(40).optional(),
-  consent: z.literal("on", { errorMap: () => ({ message: "Please tick the consent box so we can contact you" }) }),
+  consent: z.literal("on", { message: "Please tick the consent box so we can contact you" }),
   website: z.string().max(0), // hidden spam trap: humans leave it empty
 });
 
@@ -23,7 +23,7 @@ export const partnerEnquirySchema = z.object({
   location: z.string().trim().min(2, "Enter the project location").max(150),
   requirements: z.string().trim().max(1000).optional(),
   message: z.string().trim().max(1500).optional(),
-  consent: z.literal("on", { errorMap: () => ({ message: "Please tick the consent box so we can contact you" }) }),
+  consent: z.literal("on", { message: "Please tick the consent box so we can contact you" }),
   website: z.string().max(0),
 });
 

@@ -81,4 +81,6 @@ export function formatPrice(p: Project) {
   if (p.priceMin) return `From ${f(p.priceMin)}`;
   return "Price on request";
 }
+/** Only allow normal web links. Anything else (javascript:, data:) is dropped before it reaches a page. */
+export const safeUrl = (u?: string | null) => (u && /^https?:\/\//i.test(u) ? u : undefined);
 export { slugify };
