@@ -18,6 +18,7 @@ export function SiteNav() {
             width={1025}
             height={234}
             priority
+            unoptimized /* the logo is served untouched, exactly as supplied */
             className="h-9 w-auto sm:h-[46px]"
           />
         </Link>

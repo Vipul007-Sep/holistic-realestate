@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
       source: "/:path*",
       headers: [
         { key: "X-Content-Type-Options", value: "nosniff" },
+        // Browsers must use https for this site. One day for now; raise to a year once the real domain is live.
+        { key: "Strict-Transport-Security", value: "max-age=86400" },
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         { key: "X-Frame-Options", value: "DENY" },
         { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
