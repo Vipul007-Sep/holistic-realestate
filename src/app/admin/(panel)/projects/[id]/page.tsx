@@ -54,7 +54,7 @@ export default async function EditProject({ params, searchParams }: PageProps<"/
       {!isNew && (
         <section className="mt-10" aria-labelledby="media-h">
           <h2 id="media-h" className="text-2xl">Images</h2>
-          <p className="mt-1 text-sm text-muted">JPG, PNG or WebP, up to 5 MB. Mark artist impressions honestly. Only upload images the developer has authorised.</p>
+          <p className="mt-1 text-sm text-muted">JPG, PNG or WebP, up to 4 MB. Mark artist impressions honestly. Only upload images the developer has authorised.</p>
           <ul className="mt-4 grid gap-4 sm:grid-cols-3">
             {(media ?? []).map((m) => (
               <li key={m.id} className="rounded-xl bg-paper p-3 ring-1 ring-line">

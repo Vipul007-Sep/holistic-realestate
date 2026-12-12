@@ -91,7 +91,7 @@ export async function uploadMedia(formData: FormData) {
   if (!(file instanceof File) || file.size === 0) return back(here, "Choose an image file first");
   const ext = ALLOWED.get(file.type);
   if (!ext) return back(here, "Only JPG, PNG or WebP images are allowed");
-  if (file.size > 5 * 1024 * 1024) return back(here, "Image is bigger than 5 MB. Please compress it first.");
+  if (file.size > 4 * 1024 * 1024) return back(here, "Image is bigger than 4 MB. Please compress it first.");
   const kind = ["photo", "artist-impression", "floor-plan"].includes(str(formData, "kind")) ? str(formData, "kind") : "photo";
   const alt = str(formData, "alt").trim().slice(0, 200);
   if (alt.length < 3) return back(here, "Describe the image in a few words (alt text). It helps accessibility and search.");
