@@ -19,13 +19,13 @@ export function Gallery({ images, name }: { images: ProjectImage[]; name: string
     <>
       <div className="grid gap-3 md:grid-cols-[2fr_1fr]">
         <button type="button" onClick={() => open(0)} aria-label={`${label(images[0])}. Open gallery for ${name}`} className="relative block aspect-[16/10] w-full overflow-hidden rounded-[22px] bg-emerald-soft">
-          <Image src={images[0].src} alt={images[0].alt} fill priority sizes="(min-width:1024px) 60vw, 100vw" className="object-cover" />
+          <Image src={images[0].src} alt={images[0].alt} unoptimized={images[0].src.startsWith("http")} fill priority sizes="(min-width:1024px) 60vw, 100vw" className="object-cover" />
           <span className="absolute bottom-3 left-3 rounded-full bg-ivory/95 px-3 py-1 text-[11px] font-semibold">{label(images[0])}</span>
         </button>
         <div className={`grid gap-3 md:grid-cols-1 ${images.length > 2 ? "grid-cols-2" : "grid-cols-1"}`}>
           {images.slice(1, 3).map((m, n) => (
             <button key={m.src} type="button" onClick={() => open(n + 1)} aria-label={`View image ${n + 2} of ${images.length}`} className="relative block aspect-[16/10] w-full overflow-hidden rounded-[22px] bg-emerald-soft">
-              <Image src={m.src} alt={m.alt} fill sizes="(min-width:1024px) 30vw, 50vw" className="object-cover" />
+              <Image src={m.src} alt={m.alt} unoptimized={m.src.startsWith("http")} fill sizes="(min-width:1024px) 30vw, 50vw" className="object-cover" />
             </button>
           ))}
         </div>
@@ -37,7 +37,7 @@ export function Gallery({ images, name }: { images: ProjectImage[]; name: string
             <button type="button" onClick={() => dialog.current?.close()} className="rounded-full border border-ivory/40 px-4 py-2">Close</button>
           </div>
           <div className="relative flex-1">
-            <Image src={images[i].src} alt={images[i].alt} fill sizes="100vw" className="object-contain" />
+            <Image src={images[i].src} alt={images[i].alt} unoptimized={images[i].src.startsWith("http")} fill sizes="100vw" className="object-contain" />
           </div>
           {images.length > 1 && (
             <div className="flex justify-center gap-3 p-4">
