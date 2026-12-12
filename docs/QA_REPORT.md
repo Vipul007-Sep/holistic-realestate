@@ -47,3 +47,7 @@ Date: 12 Dec 2026. Everything below was run on the code in this branch. "Not don
 - These are lab results for one page with no project photos yet. "No Data" for real-user figures (the site is new).
 - Best practices 96: a failed image request (400), no CSP, and HSTS missing at test time. Logo loading and a one-day HSTS header were fixed afterwards (not yet re-tested on the live site).
 - Still to test: project pages with real photos, and the Cloudflare image optimiser for photos stored in Supabase.
+
+### Re-test after fixes (12 Dec 2026, 10:50 pm IST, mobile, with one project photo)
+Performance 100, Accessibility 100, Best practices 100, SEO 100. FCP 0.9 s, LCP 0.9 s, TBT 0 ms, CLS 0.01, Speed Index 1.5 s. The project photo (shrunk WebP) transfers about 510 KB; the logo about 158 KB.
+Optional improvements noted by the test: longer cache lifetime for photos (currently 1 hour), and a smaller logo file for its displayed size (the official logo is left untouched on purpose).
