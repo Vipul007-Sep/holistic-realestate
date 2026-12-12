@@ -5,7 +5,7 @@ A website and private business system for **Holistic Realestate**, a real estate
 1. **Public website.** Visitors find projects, read details and send enquiries.
 2. **Private admin and CRM** (built in later milestones). The two owners add projects, manage leads, follow-ups, site visits and commissions.
 
-> **Status: Milestone 1 (foundation) is done.** The design system, logo, navigation, footer and a preview page exist. Projects, enquiries, the database and the admin are not built yet. See `docs/` for the plan.
+> **Status: Milestone 2 (public website) is built and awaiting your review.** Home, project search, project details, developers, locations, about, partner-with-us and contact pages exist. The database, admin and CRM are NOT built yet (Milestones 3 and 4), so no projects are stored and enquiry forms cannot save leads yet. See `docs/`.
 
 ## In plain words: what is this made of?
 
@@ -27,6 +27,17 @@ npm run dev        # starts a preview at http://localhost:3000
 Open <http://localhost:3000> for the home page and <http://localhost:3000/design-system> for the colours, fonts and components.
 
 Do not know how to run these? Tell Claude; the preview can also be deployed to a free web address from the browser (see `docs/DEPLOYMENT.md`).
+
+## Previewing with sample projects
+
+With no database yet, the live site correctly shows "projects are being added". To review the design with fictional sample projects, run:
+
+```bash
+DEMO_DATA=true npm run dev      # Mac/Linux
+$env:DEMO_DATA="true"; npm run dev   # Windows PowerShell
+```
+
+A gold banner then says SAMPLE DATA. Never turn this on for the real website.
 
 ## Checks before sharing work
 
@@ -66,3 +77,18 @@ docs/                 plans and decisions
 ## Documents
 
 `docs/SRS.md` · `docs/ARCHITECTURE.md` · `docs/DATABASE.md` · `docs/DESIGN_SYSTEM.md` · `docs/SECURITY.md` · `docs/PERFORMANCE.md` · `docs/DEPLOYMENT.md` · `docs/COST_ESTIMATE.md`
+
+
+## Milestone 3: backend and admin
+
+- Follow `supabase/README.md` once to create the free database and your owner login.
+- Then open `/admin` to sign in, add developers and projects, and upload images. Nothing appears on the public site until a developer is marked *Authorised* and a project is *Published*.
+- Enquiry forms still do not save anything (Milestone 4).
+- Free Supabase has no automatic backups and pauses after a week of inactivity. Export your data regularly until you move to a paid plan.
+
+## Milestone 4: CRM
+
+- Run `supabase/migrations/0002_crm.sql` in the Supabase SQL Editor (after 0001).
+- Website enquiries now save as leads. Open `/admin/leads` to see them, call or WhatsApp the person, add notes, set follow-ups, schedule site visits and track bookings.
+- Owner only: commission tracking and **Download backup (CSV)** on the Leads page. Free Supabase has no automatic backups, so download this regularly.
+- Customer phone numbers and messages are personal data. Keep the admin password strong and never share it.

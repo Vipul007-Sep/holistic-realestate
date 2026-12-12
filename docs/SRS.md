@@ -48,3 +48,8 @@ Bookings distinguish three stages: booking enquiry, confirmed booking, completed
 ## Out of scope for now
 
 Paid WhatsApp automation, paid map APIs, AI features, online payments.
+
+## Milestone 2 status (public website)
+
+Built: home, /projects (filters, sort, pagination), /projects/[slug], /developers(+detail), /locations(+city, only for cities with projects), /about, /partner-with-us, /contact, /privacy and /terms (lawyer-review placeholders), sitemap.xml, robots.txt, 404.
+Not yet: database, admin, CRM, saving enquiries, Turnstile spam protection, real photography, privacy/terms text.
