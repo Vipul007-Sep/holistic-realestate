@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers settings (only used if the owner chooses Cloudflare; see docs/DEPLOYMENT.md).
+  "name": "holistic-realestate",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" }
+  // NEVER put secrets here. Public values are set as build variables in the Cloudflare dashboard.
+}

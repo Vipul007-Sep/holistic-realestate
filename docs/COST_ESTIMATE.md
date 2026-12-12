@@ -18,7 +18,7 @@ Prices were read from the providers' official pages on 9-10 December 2026 and ca
 | Service | Free plan | Consequence |
 |---|---|---|
 | Supabase | 500 MB database, 1 GB file storage (50 MB per upload), 5 GB traffic, 2 active projects, **no automatic backups**, **paused after 1 week of inactivity** | Large videos do not fit. A paused project takes the site's data offline. Lost data cannot be restored from a provider backup. |
-| Vercel Hobby | 100 GB data transfer, 1 million requests, 5,000 image transformations per month | Can be paused if limits are exceeded. Confirm commercial-use terms. |
+| Vercel Hobby | 100 GB data transfer, 1 million requests, 5,000 image transformations per month | **Not allowed for business use** (Vercel Terms: personal or non-commercial only). |
 | Cloudflare Workers Free | 100,000 requests per day, 10 ms CPU per request | Tight for a server-rendered site. |
 
 ## Production operating budget (estimate, per month)
