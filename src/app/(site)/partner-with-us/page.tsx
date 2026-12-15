@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Partner with us", description: "Buil
 export default function PartnerPage() {
   return (
     <>
-      <PageHeader eyebrow="For developers" title={<>Partner <em className="text-gold">with us</em></>} intro="If you are a builder or developer looking for a channel partner, tell us about your project. We will get in touch to discuss." />
+      <PageHeader bg="partner" eyebrow="For developers" title={<>Partner <em className="text-gold">with us</em></>} intro="If you are a builder or developer looking for a channel partner, tell us about your project. We will get in touch to discuss." />
       <Container className="grid gap-12 py-14 lg:grid-cols-[1fr_520px]">
         <div className="max-w-[56ch] space-y-4 leading-8 text-muted">
           <p>We represent developers as a channel partner: we introduce qualified buyers, arrange site visits and keep you informed on progress.</p>

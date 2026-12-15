@@ -16,7 +16,7 @@ const blocks = [
 export default function About() {
   return (
     <>
-      <PageHeader eyebrow="About us" title={<>Advice you can <em className="text-gold">verify</em></>} intro="Clear about who we are, who builds, and how we are paid." />
+      <PageHeader bg="about" eyebrow="About us" title={<>Advice you can <em className="text-gold">verify</em></>} intro="Clear about who we are, who builds, and how we are paid." />
       <Container className="py-16">
         <div className="grid gap-12 md:grid-cols-2">{blocks.map(([t, b]) => (<section key={t}><h2 className="text-3xl">{t}</h2><p className="mt-3 max-w-[56ch] leading-8 text-muted">{b}</p></section>))}</div>
         <SectionHead eyebrow="Talk to us" title="Why contact us" >One conversation to compare options, a straight answer on what is confirmed, and help arranging visits.</SectionHead>

@@ -10,7 +10,7 @@ export default async function LocationsPage() {
   const cities = await getCities();
   return (
     <>
-      <PageHeader eyebrow="Locations" title={<>Cities we <em className="text-gold">cover</em></>} intro="A city is listed only when we have published projects there." />
+      <PageHeader bg="locations" eyebrow="Locations" title={<>Cities we <em className="text-gold">cover</em></>} intro="A city is listed only when we have published projects there." />
       <Container className="py-14">
         {cities.length === 0 ? <EmptyState title="City pages appear with our first projects">We add a city only when it has real, verified projects.</EmptyState> : (
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{cities.map((c) => (

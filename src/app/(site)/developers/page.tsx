@@ -11,7 +11,7 @@ export default async function DevelopersPage() {
   const counts = await Promise.all(devs.map(async (d) => (await getDeveloperProjects(d.slug)).length));
   return (
     <>
-      <PageHeader eyebrow="Our developer partners" title={<>Developers we <em className="text-gold">represent</em></>} intro="A developer appears here only after the channel partnership has been confirmed in writing." />
+      <PageHeader bg="developers" eyebrow="Our developer partners" title={<>Developers we <em className="text-gold">represent</em></>} intro="A developer appears here only after the channel partnership has been confirmed in writing." />
       <Container className="py-14">
         {devs.length === 0 ? (
           <EmptyState title="Partner profiles are coming soon">We publish a developer only after the partnership is authorised. Are you a developer? <Link className="underline" href="/partner-with-us">Partner with us</Link>.</EmptyState>

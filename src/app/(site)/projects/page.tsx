@@ -34,7 +34,7 @@ export default async function ProjectsPage(props: PageProps<"/projects">) {
 
   return (
     <>
-      <PageHeader eyebrow="Project discovery" title={<>Find your <em className="text-gold">next address</em></>} intro="Search verified developments by city, developer, budget and status. Prices shown are indicative and confirmed with the developer." />
+      <PageHeader bg="projects" eyebrow="Project discovery" title={<>Find your <em className="text-gold">next address</em></>} intro="Search verified developments by city, developer, budget and status. Prices shown are indicative and confirmed with the developer." />
       <Container className="grid gap-10 py-12 lg:grid-cols-[300px_1fr]">
         <form method="get" action="/projects" className="space-y-4 self-start rounded-[22px] border border-line bg-paper p-5 lg:sticky lg:top-24" aria-label="Filter projects">
           <label className="block text-[13px] font-semibold">Search by name or area<input name="q" defaultValue={q.q} className={`${field} mt-1.5 font-normal`} /></label>
