@@ -53,7 +53,7 @@ export async function ProjectCard({ project: p, level = 3 }: { project: Project;
     <article className="group hl-zoom relative flex flex-col overflow-hidden rounded-[6px] border border-line bg-paper transition-shadow duration-500 hover:shadow-[0_24px_50px_rgb(58_15_28/0.18)]">
       <div className="relative aspect-[4/3] bg-emerald-soft">
         {img ? (
-          <Image src={img.src} alt={img.alt} unoptimized={img.src.startsWith("http")} fill sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 92vw" className="object-cover" />
+          <Image src={img.src} alt={img.alt} unoptimized={img.src.startsWith("http") || img.src.startsWith("/projects/")} fill sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 92vw" className="object-cover" />
         ) : (
           <div className="grid h-full place-items-center text-xs uppercase tracking-[0.2em] text-ivory/90">Image awaited</div>
         )}
