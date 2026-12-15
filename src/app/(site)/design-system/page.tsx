@@ -9,14 +9,14 @@ export const metadata: Metadata = {
 };
 
 const colours = [
-  ["Deep emerald", "#063D32", "bg-emerald", "Hero and footer surfaces, primary buttons"],
-  ["Emerald deep", "#04281F", "bg-emerald-deep", "Button hover, darkest panels"],
-  ["Champagne gold", "#C5A15B", "bg-gold", "Ribbon, accents, gold button. Never for small text on ivory"],
-  ["Gold ink", "#7A5C1C", "bg-gold-ink", "Gold used for small text on ivory (passes contrast)"],
-  ["Warm ivory", "#F5F0E6", "bg-ivory", "Page background"],
-  ["Ivory 2", "#EAE2D0", "bg-ivory-2", "Alternate sections"],
-  ["Charcoal green", "#17231F", "bg-charcoal", "Body text"],
-  ["Muted", "#55645B", "bg-muted", "Secondary text"],
+  ["Deep burgundy", "#3A0F1C", "bg-emerald", "Hero and footer surfaces, primary buttons"],
+  ["Burgundy deep", "#2A0912", "bg-emerald-deep", "Button hover, darkest panels"],
+  ["Champagne", "#E3C9A0", "bg-gold", "Ribbon, accents, gold button. Never for small text on ivory"],
+  ["Bronze ink", "#8A5A2B", "bg-gold-ink", "Gold used for small text on ivory (passes contrast)"],
+  ["Warm ivory", "#F7F1EA", "bg-ivory", "Page background"],
+  ["Ivory 2", "#EEE4D6", "bg-ivory-2", "Alternate sections"],
+  ["Warm charcoal", "#26131A", "bg-charcoal", "Body text"],
+  ["Muted", "#5E4A50", "bg-muted", "Secondary text"],
 ] as const;
 
 export default function DesignSystemPage() {
@@ -24,7 +24,7 @@ export default function DesignSystemPage() {
     <Container className="space-y-20 py-16">
       <header className="space-y-4">
         <Eyebrow>Design system · Concept B</Eyebrow>
-        <h1 className="text-5xl">Emerald Signature</h1>
+        <h1 className="text-5xl">Deep Burgundy and Champagne</h1>
         <p className="max-w-[60ch] text-lg leading-8 text-muted">
           Every colour, font and component on the public website comes from this page. Internal page, not indexed by search engines.
         </p>

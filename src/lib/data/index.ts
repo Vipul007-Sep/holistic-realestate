@@ -83,4 +83,7 @@ export function formatPrice(p: Project) {
 }
 /** Only allow normal web links. Anything else (javascript:, data:) is dropped before it reaches a page. */
 export const safeUrl = (u?: string | null) => (u && /^https?:\/\//i.test(u) ? u : undefined);
+/** "Sector 5, Gurugram", or just "Gurugram" when locality is empty or repeats the city. */
+export const placeLabel = (p: { locality?: string; city: string }) =>
+  p.locality && p.locality.trim().toLowerCase() !== p.city.trim().toLowerCase() ? `${p.locality}, ${p.city}` : p.city;
 export { slugify };

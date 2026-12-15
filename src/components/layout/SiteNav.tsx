@@ -9,6 +9,15 @@ import { ButtonLink, Container } from "@/components/ui";
  */
 export function SiteNav() {
   return (
+    <>
+    {(site.phone || site.email || site.city) && (
+      <div className="hidden bg-emerald text-[13px] text-ivory/90 lg:block">
+        <Container className="flex justify-between py-2.5">
+          <span>{[site.phone, site.email, site.city].filter(Boolean).join(" · ")}</span>
+          <span>Channel partner · Not the developer</span>
+        </Container>
+      </div>
+    )}
     <header className="sticky top-0 z-40 border-b border-line bg-ivory/95 backdrop-blur-sm">
       <Container className="flex items-center gap-6 py-3">
         <Link href="/" aria-label="Holistic Realestate home" className="shrink-0">
@@ -24,7 +33,7 @@ export function SiteNav() {
         </Link>
 
         <nav aria-label="Main" className="mx-auto hidden lg:block">
-          <ul className="flex gap-8">
+          <ul className="flex gap-7">
             {mainNav.map((item) => (
               <li key={item.href}>
                 <Link
@@ -76,5 +85,6 @@ export function SiteNav() {
         </details>
       </Container>
     </header>
+    </>
   );
 }

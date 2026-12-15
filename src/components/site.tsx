@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Container, Eyebrow } from "@/components/ui";
-import { isDemoMode, formatPrice, getDeveloper } from "@/lib/data";
+import { isDemoMode, formatPrice, getDeveloper, placeLabel } from "@/lib/data";
 import { categoryLabels, statusLabels, type Project } from "@/lib/data/types";
 
 export function DemoBanner() {
@@ -50,21 +50,21 @@ export async function ProjectCard({ project: p, level = 3 }: { project: Project;
   const dev = await getDeveloper(p.developerSlug);
   const img = p.images[0];
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-[22px] border border-line bg-paper">
+    <article className="group hl-zoom relative flex flex-col overflow-hidden rounded-[6px] border border-line bg-paper transition-shadow duration-500 hover:shadow-[0_24px_50px_rgb(58_15_28/0.18)]">
       <div className="relative aspect-[4/3] bg-emerald-soft">
         {img ? (
           <Image src={img.src} alt={img.alt} unoptimized={img.src.startsWith("http")} fill sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 92vw" className="object-cover" />
         ) : (
           <div className="grid h-full place-items-center text-xs uppercase tracking-[0.2em] text-ivory/90">Image awaited</div>
         )}
-        <span className="absolute left-3 top-3 rounded-full bg-ivory px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-emerald">{categoryLabels[p.category]}</span>
+        <span className="absolute left-3 top-3 bg-ivory px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-emerald">{categoryLabels[p.category]}</span>
       </div>
       <div className="flex flex-1 flex-col p-5">
         <Heading className="text-[24px] leading-tight">
           <Link href={`/projects/${p.slug}`} className="after:absolute after:inset-0 focus-visible:outline-offset-[-3px]">{p.name}</Link>
         </Heading>
         <p className="mt-1 text-sm text-muted">{dev ? `By ${dev.name}` : ""}</p>
-        <p className="mt-3 text-sm">{p.locality}, {p.city}</p>
+        <p className="mt-3 text-sm">{placeLabel(p)}</p>
         <p className="mt-1 text-sm text-muted">{p.configurations.join(" · ")}</p>
         <div className="mt-auto flex items-end justify-between gap-3 pt-5">
           <p className="font-display text-xl tabular-nums">{formatPrice(p)}</p>

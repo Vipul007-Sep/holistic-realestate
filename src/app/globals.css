@@ -4,22 +4,22 @@
 @import "@fontsource-variable/bodoni-moda/wght-italic.css";
 
 /*
-  Holistic Realestate design tokens (Concept B, "Emerald Signature").
+  Holistic Realestate design tokens (Deep Burgundy and Champagne).
   Change a colour or font here and the whole site follows.
   See docs/DESIGN_SYSTEM.md for how each token is used.
 */
 @theme {
-  --color-emerald: #063d32;
-  --color-emerald-deep: #04281f;
-  --color-emerald-soft: #0e5543;
-  --color-gold: #c5a15b;
-  --color-gold-ink: #7a5c1c; /* gold dark enough for small text on ivory */
-  --color-ivory: #f5f0e6;
-  --color-ivory-2: #eae2d0;
-  --color-paper: #fffbf1;
-  --color-charcoal: #17231f;
-  --color-muted: #55645b;
-  --color-line: rgb(23 35 31 / 0.16);
+  --color-emerald: #3a0f1c; /* deep burgundy (token name kept so every component follows) */
+  --color-emerald-deep: #2a0912;
+  --color-emerald-soft: #5a1c2e;
+  --color-gold: #e3c9a0; /* champagne */
+  --color-gold-ink: #8a5a2b; /* bronze: readable on ivory */
+  --color-ivory: #f7f1ea;
+  --color-ivory-2: #eee4d6;
+  --color-paper: #fffaf3;
+  --color-charcoal: #26131a;
+  --color-muted: #5e4a50;
+  --color-line: rgb(38 19 26 / 0.16);
   --color-whatsapp: #1fa855; /* decorative fills only */
   --color-whatsapp-ink: #0b6b33; /* green text: 6:1 on ivory */
 
@@ -63,7 +63,27 @@ body {
   outline-offset: 3px;
 }
 
+/* ---- Motion: slow, calm, premium. All of it switches off for reduced-motion visitors. ---- */
+@keyframes hl-up { from { opacity: 0; transform: translateY(32px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes hl-drift { from { transform: scale(1.02); } to { transform: scale(1.1) translateY(-1.2%); } }
+@keyframes hl-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes hl-reveal { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+@keyframes hl-pulse { 0% { box-shadow: 0 0 0 0 rgb(31 168 85 / 0.5); } 100% { box-shadow: 0 0 0 20px rgb(31 168 85 / 0); } }
+.hl-up { opacity: 0; animation: hl-up 1.2s cubic-bezier(0.16, 0.8, 0.2, 1) forwards; }
+.hl-d1 { animation-delay: 0.15s; } .hl-d2 { animation-delay: 0.4s; } .hl-d3 { animation-delay: 0.7s; } .hl-d4 { animation-delay: 1s; }
+.hl-drift { animation: hl-drift 30s ease-in-out infinite alternate; }
+.hl-line { transform-origin: left; animation: hl-line 1.6s 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.hl-pulse { animation: hl-pulse 2.4s infinite; }
+@supports (animation-timeline: view()) {
+  .hl-rv { animation: hl-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+}
+.hl-zoom img { transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.hl-zoom:hover img { transform: scale(1.06); }
+details.hl-faq[open] summary span { transform: rotate(45deg); }
+details.hl-faq summary::-webkit-details-marker { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
+  .hl-up, .hl-drift, .hl-line, .hl-rv, .hl-pulse { animation: none !important; opacity: 1 !important; filter: none !important; transform: none !important; }
   html {
     scroll-behavior: auto;
   }

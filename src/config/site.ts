@@ -2,7 +2,7 @@
  * Business details used across the public website.
  *
  * Nothing here is invented. Real values come from environment variables
- * (see .env.example) and, from Milestone 3, from the Admin > Settings page.
+ * (see .env.example).
  * Until a value is set, the website shows a neutral fallback and never a fake number.
  */
 /** Accepts "example.com" or "https://example.com/" and always returns a valid https address (or localhost when unset). */
@@ -31,6 +31,7 @@ export function whatsappLink(message = "Hello Holistic Realestate, I would like 
 }
 
 export const mainNav = [
+  { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
   { label: "Developers", href: "/developers" },
   { label: "Locations", href: "/locations" },
