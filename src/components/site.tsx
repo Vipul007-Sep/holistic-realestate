@@ -24,13 +24,15 @@ export function SectionHead({ eyebrow, title, children, light = false }: { eyebr
   );
 }
 
-export function PageHeader({ eyebrow, title, intro }: { eyebrow: string; title: ReactNode; intro?: ReactNode }) {
+export function PageHeader({ eyebrow, title, intro, bg }: { eyebrow: string; title: ReactNode; intro?: ReactNode; bg?: string }) {
   return (
-    <section className="bg-emerald text-ivory">
-      <Container className="py-14 lg:py-20">
+    <section className="relative isolate overflow-hidden bg-emerald text-ivory">
+      {bg && <Image src={`/backgrounds/${bg}.webp`} alt="" aria-hidden="true" unoptimized fill sizes="100vw" className="hl-drift -z-10 object-cover" />}
+      {bg && <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(42_9_18/0.92),rgb(42_9_18/0.7)_55%,rgb(42_9_18/0.5))]" />}
+      <Container className="py-16 lg:py-28">
         <Eyebrow light>{eyebrow}</Eyebrow>
-        <h1 className="mt-4 max-w-4xl text-[clamp(36px,5.4vw,72px)] leading-[1.02]">{title}</h1>
-        {intro && <p className="mt-5 max-w-[62ch] text-lg leading-8 text-ivory/80">{intro}</p>}
+        <h1 className="hl-up hl-d1 mt-4 max-w-4xl text-[clamp(36px,5.4vw,72px)] leading-[1.02]">{title}</h1>
+        {intro && <p className="hl-up hl-d2 mt-5 max-w-[62ch] text-lg leading-8 text-ivory/85">{intro}</p>}
       </Container>
     </section>
   );

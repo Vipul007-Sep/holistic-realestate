@@ -52,16 +52,12 @@ export default async function Home() {
   const [featured, cities, devs] = await Promise.all([getFeatured(), getCities(), getDevelopers()]);
   const sections = await Promise.all((["residential", "commercial", "villas", "plots"] as Category[]).map(async (c) => [c, await getProjectsByCategory(c)] as const));
   const shown = sections.filter(([, l]) => l.length > 0);
-  // Hero photograph: the first published project's photo, so only authorised, uploaded images are ever shown.
-  const hero = featured.find((p) => p.images[0])?.images[0];
 
   return (
     <>
       {/* HERO */}
       <section className="relative isolate overflow-hidden bg-emerald text-ivory">
-        {hero && (
-          <Image src={hero.src} alt="" aria-hidden="true" unoptimized fill priority sizes="100vw" className="hl-drift -z-10 object-cover" />
-        )}
+        <Image src="/backgrounds/hero.webp" alt="" aria-hidden="true" unoptimized fill priority sizes="100vw" className="hl-drift -z-10 object-cover" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_30%_70%,rgb(42_9_18/0.55),rgb(42_9_18/0.93)),linear-gradient(180deg,rgb(42_9_18/0.55),transparent_35%,rgb(42_9_18/0.96))]" />
         <Container className="relative flex min-h-[640px] flex-col justify-end pb-28 pt-24 lg:min-h-[800px] lg:pb-36">
           <Rule light />
@@ -168,7 +164,9 @@ export default async function Home() {
       )}
 
       {/* ROLE + DEVELOPERS */}
-      <section className="bg-emerald-deep py-24 text-ivory">
+      <section className="relative isolate overflow-hidden bg-emerald-deep py-24 text-ivory">
+        <Image src="/backgrounds/role.webp" alt="" aria-hidden="true" unoptimized fill sizes="100vw" className="-z-10 object-cover" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-emerald-deep/75" />
         <Container className="grid gap-14 lg:grid-cols-2">
           <div>
             <Reveal><SectionHead light eyebrow="One adviser. Many developers." title={<>An adviser, <em className="text-gold">never the seller.</em></>}>We help you compare honestly, visit confidently and ask the right questions. Price, approvals and availability are always confirmed with the developer.</SectionHead></Reveal>
@@ -199,10 +197,12 @@ export default async function Home() {
       </Container>
 
       {/* CTA */}
-      <section className="bg-ivory-2 py-20">
+      <section className="relative isolate overflow-hidden bg-emerald py-24 text-ivory">
+        <Image src="/backgrounds/cta.webp" alt="" aria-hidden="true" unoptimized fill sizes="100vw" className="-z-10 object-cover" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(42_9_18/0.88),rgb(42_9_18/0.4))]" />
         <Container className="flex flex-wrap items-center justify-between gap-8">
-          <div><Eyebrow>Get in touch</Eyebrow><h2 className="mt-3 max-w-[18ch] text-[clamp(32px,4vw,56px)] leading-[1.05]">Begin a conversation.</h2></div>
-          <div className="flex flex-wrap gap-3"><ButtonLink href="/contact">Send an enquiry</ButtonLink><ButtonLink href={whatsappLink()} variant="outline">{site.whatsapp ? "WhatsApp" : "Contact us"}</ButtonLink></div>
+          <div><Eyebrow light>Get in touch</Eyebrow><h2 className="mt-3 max-w-[18ch] text-[clamp(32px,4vw,56px)] leading-[1.05]">Begin a conversation.</h2></div>
+          <div className="flex flex-wrap gap-3"><ButtonLink href="/contact" variant="gold">Send an enquiry</ButtonLink><ButtonLink href={whatsappLink()} variant="outlineLight">{site.whatsapp ? "WhatsApp" : "Contact us"}</ButtonLink></div>
         </Container>
       </section>
     </>
