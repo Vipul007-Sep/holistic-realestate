@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
@@ -6,7 +7,7 @@ import { Gallery } from "@/components/Gallery";
 import { ProjectCard, SectionHead } from "@/components/site";
 import { ButtonLink, Container, Eyebrow } from "@/components/ui";
 import { site, whatsappLink } from "@/config/site";
-import { formatPrice, getDeveloper, getProject, getSimilar, safeUrl, slugify } from "@/lib/data";
+import { formatPrice, getDeveloper, getProject, getSimilar, placeLabel, safeUrl } from "@/lib/data";
 import { categoryLabels, statusLabels } from "@/lib/data/types";
 
 export async function generateMetadata(props: PageProps<"/projects/[slug]">): Promise<Metadata> {
@@ -37,13 +38,26 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs).replace(/</g, "\\u003c") }} />
-      <Container className="py-8">
-        <nav aria-label="Breadcrumb" className="mb-5 text-sm text-muted"><Link href="/projects" className="underline">Projects</Link> / {p.name}</nav>
-        <Eyebrow>{categoryLabels[p.category]} · {p.city}</Eyebrow>
-        <h1 className="mb-2 mt-3 text-[clamp(34px,5vw,64px)] leading-[1.02]">{p.name}</h1>
-        <p className="mb-8 text-lg text-muted">{p.locality}, <Link className="underline" href={`/locations/${slugify(p.city)}`}>{p.city}</Link>{dev && <> · by <Link className="underline" href={`/developers/${dev.slug}`}>{dev.name}</Link></>}</p>
-        <Gallery images={p.images} name={p.name} />
-      </Container>
+      {p.images[0] ? (
+        <section className="relative isolate overflow-hidden bg-emerald text-ivory">
+          <Image src={p.images[0].src} alt="" aria-hidden="true" unoptimized fill priority sizes="100vw" className="hl-drift -z-10 object-cover" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(42_9_18/0.35),rgb(42_9_18/0.94))]" />
+          <Container className="flex min-h-[460px] flex-col justify-end pb-14 pt-20 lg:min-h-[600px]">
+            <nav aria-label="Breadcrumb" className="mb-5 text-sm text-ivory/80"><Link href="/projects" className="underline">Projects</Link> / {p.name}</nav>
+            <Eyebrow light>{categoryLabels[p.category]} · {p.city}</Eyebrow>
+            <h1 className="hl-up hl-d1 mb-3 mt-3 text-[clamp(40px,7vw,96px)] leading-[0.98]">{p.name}</h1>
+            <p className="hl-up hl-d2 text-lg text-ivory/85">{placeLabel(p)}{dev && <> · by <Link className="underline" href={`/developers/${dev.slug}`}>{dev.name}</Link></>}</p>
+          </Container>
+        </section>
+      ) : (
+        <Container className="py-10">
+          <nav aria-label="Breadcrumb" className="mb-5 text-sm text-muted"><Link href="/projects" className="underline">Projects</Link> / {p.name}</nav>
+          <Eyebrow>{categoryLabels[p.category]} · {p.city}</Eyebrow>
+          <h1 className="mb-2 mt-3 text-[clamp(34px,5vw,64px)] leading-[1.02]">{p.name}</h1>
+          <p className="text-lg text-muted">{placeLabel(p)}{dev && <> · by <Link className="underline" href={`/developers/${dev.slug}`}>{dev.name}</Link></>}</p>
+        </Container>
+      )}
+      <Container className="py-10"><Gallery images={p.images} name={p.name} /></Container>
 
       <Container className="grid gap-12 pb-16 lg:grid-cols-[1fr_380px]">
         <div className="space-y-12">
@@ -78,7 +92,7 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
             <ul className="mt-4 space-y-2">{p.floorPlans?.map((f) => <li key={f.url}><a className="underline" href={f.url}>{f.label}</a></li>)}{p.brochureUrl && <li><a className="underline" href={p.brochureUrl}>Download brochure</a></li>}</ul></section>)}
 
           <section aria-labelledby="loc"><h2 id="loc" className="text-3xl">Location and approvals</h2>
-            <p className="mt-3">{p.locality}, {p.city}.{safeUrl(p.mapUrl) && <> <a className="underline" href={safeUrl(p.mapUrl)} target="_blank" rel="noopener noreferrer">View on map</a>.</>}</p>
+            <p className="mt-3">{placeLabel(p)}.{safeUrl(p.mapUrl) && <> <a className="underline" href={safeUrl(p.mapUrl)} target="_blank" rel="noopener noreferrer">View on map</a>.</>}</p>
             <p className="mt-3 text-[15px] leading-7">
               {p.reraNumber ? <>RERA registration (as provided by the developer): <strong className="tabular-nums">{p.reraNumber}</strong>. Please verify it on your state&apos;s RERA website before booking.</> : "RERA registration details have not been provided for this listing yet. Ask us, and verify on your state's RERA website before booking."}
             </p>

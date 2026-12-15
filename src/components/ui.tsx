@@ -18,7 +18,7 @@ export function Eyebrow({ children, light = false }: { children: ReactNode; ligh
 
 const variants = {
   primary: "bg-emerald text-ivory border-emerald hover:bg-emerald-deep",
-  gold: "bg-gold text-charcoal border-gold hover:bg-[#d4b370]",
+  gold: "bg-gold text-charcoal border-gold hover:bg-[#f0dbb8]",
   outline: "bg-transparent text-charcoal border-charcoal hover:bg-charcoal hover:text-ivory",
   outlineLight: "bg-transparent text-ivory border-ivory/50 hover:bg-ivory hover:text-emerald-deep",
 } as const;

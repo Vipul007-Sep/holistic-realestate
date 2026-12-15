@@ -12,21 +12,23 @@ export function SiteFooter() {
       <Container className="relative z-10 py-16">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            {/* The logo is dark green, so it sits on an ivory plate. It is never recoloured. */}
-            <div className="inline-block rounded-xl bg-ivory px-[18px] py-3.5">
+            {/* The logo has a dark wordmark, so it always sits on ivory. It is never recoloured. */}
+            <div className="inline-block bg-ivory px-6 py-4">
               <Image src="/brand/logo-horizontal.png" alt="Holistic Realestate" width={1025} height={234} unoptimized className="h-12 w-auto" />
             </div>
             <p className="mt-5 max-w-[34ch] text-[14.5px] leading-7 text-ivory/80">
               {site.tagline}. We introduce buyers to projects by independent developers.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <ButtonLink href={whatsappLink()} variant="gold" size="sm">
-                WhatsApp us
-              </ButtonLink>
+              {site.whatsapp ? (
+                <ButtonLink href={whatsappLink()} variant="gold" size="sm">WhatsApp us</ButtonLink>
+              ) : (
+                <ButtonLink href="/contact" variant="gold" size="sm">Contact us</ButtonLink>
+              )}
             </div>
           </div>
 
-          <FooterList title="Explore" items={mainNav.slice(0, 3)} />
+          <FooterList title="Explore" items={mainNav.slice(1, 4)} />
           <FooterList
             title="Company"
             items={[
@@ -41,7 +43,7 @@ export function SiteFooter() {
               {site.phone && <li className="tabular-nums">{site.phone}</li>}
               {site.email && <li>{site.email}</li>}
               {site.city && <li>{site.city}</li>}
-              {!site.phone && !site.email && !site.city && <li className="text-ivory/60">Contact details are set in Admin &gt; Settings.</li>}
+              {!site.phone && !site.email && !site.city && <li className="text-ivory/80">Send us an enquiry from the <Link href="/contact" className="underline underline-offset-2">Contact page</Link>.</li>}
             </ul>
           </div>
         </div>
