@@ -13,9 +13,11 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       <SiteFooter />
       {/* Floating WhatsApp button: shown only once a real number is set. */}
       {site.whatsapp && (
-        <a href={whatsappLink()} aria-label="Chat with us on WhatsApp" className="hl-pulse fixed bottom-5 right-5 z-40 rounded-full bg-whatsapp-ink px-5 py-3.5 text-sm font-semibold text-white shadow-xl">
-          WhatsApp us
-        </a>
+        <aside aria-label="WhatsApp chat">
+          <a href={whatsappLink()} aria-label="Chat with us on WhatsApp" className="hl-pulse fixed bottom-5 right-5 z-40 rounded-full bg-whatsapp-ink px-5 py-3.5 text-sm font-semibold text-white shadow-xl">
+            WhatsApp us
+          </a>
+        </aside>
       )}
     </>
   );
