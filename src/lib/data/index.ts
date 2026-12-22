@@ -24,10 +24,26 @@ async function allProjects(): Promise<Project[]> {
 
 export type ProjectFilters = {
   q?: string; city?: string; locality?: string; developer?: string; category?: Category;
-  config?: string; min?: number; max?: number; status?: ProjectStatus; possession?: string;
+  config?: string; type?: string; min?: number; max?: number; status?: ProjectStatus; possession?: string;
   sort?: "featured" | "price-asc" | "price-desc" | "name" | "updated"; page?: number;
 };
 export const PAGE_SIZE = 12;
+
+/** Property sub-types from the Properties menu. Matched against what the developer wrote about the project. */
+const typePatterns: Record<string, RegExp> = {
+  "high-rise-apartments": /high.?rise|tower|storey|apartment/i,
+  "independent-floors": /independent floor/i,
+  "builder-floors": /builder floor/i,
+  "commercial-shops": /shop|retail/i,
+  "office-spaces": /office/i,
+  showrooms: /showroom/i,
+  "commercial-plots": /commercial plot/i,
+  "sco-plots": /\bsco\b/i,
+  "studio-apartments": /studio/i,
+  "serviced-apartments": /serviced/i,
+  penthouse: /penthouse/i,
+  "duplex-apartments": /duplex/i,
+};
 
 export async function searchProjects(f: ProjectFilters) {
   const has = (a: string, b?: string) => !b || a.toLowerCase().includes(b.toLowerCase());
@@ -38,6 +54,7 @@ export async function searchProjects(f: ProjectFilters) {
       has(p.locality, f.locality) &&
       (!f.developer || p.developerSlug === f.developer) &&
       (!f.category || p.category === f.category) &&
+      (!f.type || !typePatterns[f.type] || typePatterns[f.type].test([p.name, p.description, ...p.configurations, ...p.amenities].join(" "))) &&
       (!f.config || p.configurations.some((c) => has(c, f.config))) &&
       (!f.status || p.status === f.status) &&
       has(p.possession ?? "", f.possession) &&

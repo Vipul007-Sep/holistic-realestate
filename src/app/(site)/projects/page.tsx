@@ -24,7 +24,7 @@ export default async function ProjectsPage(props: PageProps<"/projects">) {
   const status = q.status && q.status in statusLabels ? (q.status as ProjectStatus) : undefined;
   const sortOk = ["featured", "price-asc", "price-desc", "name", "updated"] as const;
   const filters: ProjectFilters = {
-    q: q.q, city: q.city, locality: q.locality, developer: q.developer, category: cat, config: q.config, status,
+    q: q.q, city: q.city, locality: q.locality, developer: q.developer, category: cat, config: q.config, type: q.type, status,
     possession: q.possession, min: num(q.min), max: num(q.max), page: num(q.page),
     sort: sortOk.find((s) => s === q.sort),
   };
