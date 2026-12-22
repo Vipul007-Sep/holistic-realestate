@@ -27,8 +27,8 @@ export const site = {
   address: process.env.NEXT_PUBLIC_OFFICE_ADDRESS || "Shop no. 7, near Civil Hospital, Damdama Mor, Sohna, Gurugram (HR) - 122103",
   /** Social pages. An icon is shown only once its address is set. */
   social: {
-    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "",
-    facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL ?? "",
+    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/holistic.realestate",
+    facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://www.facebook.com/share/1fTYgA8tEE/",
     linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? "",
   },
 } as const;

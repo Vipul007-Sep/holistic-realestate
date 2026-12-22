@@ -35,6 +35,7 @@ export function SiteFooter() {
               { label: "Projects", href: "/projects" },
               { label: "Developers", href: "/developers" },
               { label: "Locations", href: "/locations" },
+              { label: "Blogs", href: "/blogs" },
             ]}
           />
           <FooterList
