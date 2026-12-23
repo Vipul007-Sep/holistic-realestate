@@ -199,9 +199,9 @@ export default async function Home() {
       </section>
 
       {/* FAQ */}
-      <Container className="py-24">
-        <Reveal><SectionHead eyebrow="Questions" title="Frequently Asked Questions">Quick, honest answers about buying property in Gurgaon & Sohna with Holistic Real Estate.</SectionHead></Reveal>
-        <div className="mx-auto max-w-3xl">
+      <Container className="grid gap-12 py-24 lg:grid-cols-[5fr_7fr]">
+        <Reveal><SectionHead align="left" eyebrow="Questions" title="Frequently Asked Questions">Quick, honest answers about buying property in Gurgaon & Sohna with Holistic Real Estate.</SectionHead></Reveal>
+        <div>
           {faqs.map(([q, a]) => (
             <details key={q} className="hl-faq hl-rv border-t border-line py-6 last:border-b">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-[26px] leading-snug"><h3>{q}</h3><span aria-hidden="true" className="text-3xl text-gold-ink transition-transform duration-300">+</span></summary>
