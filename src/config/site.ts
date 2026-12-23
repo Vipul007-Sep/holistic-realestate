@@ -71,6 +71,12 @@ export const mainNav: NavItem[] = [
         { label: "Penthouse", href: t(null, "penthouse") },
         { label: "Duplex Apartments", href: t(null, "duplex-apartments") },
       ] },
+      { label: "Industrial", href: "/projects?type=industrial-plots", links: [
+        { label: "Industrial Plots", href: t(null, "industrial-plots") },
+        { label: "Warehouses", href: t(null, "warehouses") },
+        { label: "Factories", href: t(null, "factories") },
+        { label: "Industrial Sheds", href: t(null, "industrial-sheds") },
+      ] },
     ],
   },
   {

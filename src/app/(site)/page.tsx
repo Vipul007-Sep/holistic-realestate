@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -6,6 +7,11 @@ import { Button, ButtonLink, Container, Eyebrow } from "@/components/ui";
 import { site, whatsappLink } from "@/config/site";
 import { getCities, getDevelopers, getFeatured, getProjectsByCategory } from "@/lib/data";
 import { categoryLabels, type Category } from "@/lib/data/types";
+
+export const metadata: Metadata = {
+  title: { absolute: "Property in Gurgaon & Sohna | Holistic Real Estate" },
+  description: "Explore verified property in Gurgaon & Sohna. Compare RERA approved projects, upcoming launches, flats, and commercial spaces with Holistic Real Estate.",
+};
 
 const field = "w-full rounded-none border border-gold/30 bg-ivory px-4 py-3.5 text-sm text-charcoal";
 
@@ -17,11 +23,17 @@ const trust = [
 ];
 
 const services = [
-  ["i.", "Shortlisting", "A short list matched to your budget, city and purpose."],
-  ["ii.", "Comparison", "Location, status, configurations and amenities, side by side."],
-  ["iii.", "Site visits", "We arrange visits and bring the right questions to ask."],
-  ["iv.", "Paperwork pointers", "A checklist of documents and approvals to verify with the developer."],
+  ["i.", "Property Shortlisting", "Find properties that match your budget, preferred location and investment goals."],
+  ["ii.", "Property Comparison", "Compare prices, locations, amenities and project details before deciding."],
+  ["iii.", "Site Visits", "Explore shortlisted properties and understand their location, surroundings and features."],
+  ["iv.", "Documentation", "Get guidance on property documents, approvals and RERA registration before purchase."],
 ];
+
+const sectionCopy: Partial<Record<Category, [string, string]>> = {
+  residential: ["Residential Property in Gurgaon & Sohna", "Finding the right home is about more than just location. Discover residential properties in Gurgaon and Sohna, including 2 BHK and 3 BHK flats, modern apartments, independent floors and ready-to-move homes. Whether you plan to buy property in Gurgaon or are considering upcoming residential projects, Holistic Real Estate brings together options that suit your lifestyle and budget."],
+  commercial: ["Commercial Property in Gurgaon & Sohna", "The right commercial space can make all the difference to your business and investment goals. Find commercial property in Gurgaon and Sohna, with options for shops, office spaces and other business requirements. Whether you are planning to buy property in Gurgaon or looking for a suitable space for your next venture, Holistic Real Estate helps you discover opportunities in promising locations."],
+  plots: ["Plots for Sale in Gurgaon & Sohna", "A good plot is more than just a piece of land; it's an opportunity to build something of your own. Discover plots for sale in Gurgaon and Sohna, including residential plots, land for sale and RERA-approved plots in Gurgaon & Sohna. Whether you are planning to build your dream home or looking for a promising real estate investment, find plot options in locations that match your plans, preferences and budget."],
+};
 
 const steps = [
   ["01", "Tell us your needs", "Budget, city, type of home and timeline, by call, WhatsApp or form."],
@@ -34,6 +46,9 @@ const faqs = [
   ["Are you the developer?", "No. Holistic Realestate is a channel partner. We introduce buyers to projects by independent developers, who remain the seller."],
   ["Are the prices on this site final?", "No. Prices and availability can change. Always confirm with the developer before you decide."],
   ["How do I verify a project?", "Check the RERA registration on your state RERA website. We show the number for each project, as supplied by the developer."],
+  ["Do you charge any brokerage or consultation fee?", "No, we do not charge any consultation or booking fee for new-launch and primary projects."],
+  ["Can you arrange a site visit and help with home loans?", "Yes, we arrange guided site visits on your preferred day and assist with home loans through leading banks."],
+  ["What types of property in Gurgaon & Sohna can I find here?", "You can find ready-to-move flats, upcoming projects, independent floors, plots for sale, and commercial spaces."],
 ];
 
 const typeChips: [string, string][] = [["Apartments and floors", "residential"], ["Plots and land", "plots"], ["Villas", "villas"], ["Commercial", "commercial"]];
@@ -62,11 +77,11 @@ export default async function Home() {
         <Container className="relative flex min-h-[640px] flex-col justify-end pb-28 pt-24 lg:min-h-[800px] lg:pb-36">
           <Rule light />
           <p className="hl-up hl-d1 text-[12px] font-semibold uppercase tracking-[0.36em] text-gold">Apartments · Plots · Villas · Commercial</p>
-          <h1 className="hl-up hl-d2 mt-5 max-w-[14ch] text-[clamp(46px,8.4vw,116px)] font-normal leading-[0.96]">
-            Address <em className="text-gold">worthy</em> of your name.
+          <h1 className="hl-up hl-d2 mt-5 max-w-[16ch] text-[clamp(40px,7vw,96px)] font-normal leading-[1]">
+            Find Verified <em className="text-gold">Property</em> in Gurgaon &amp; Sohna
           </h1>
-          <p className="hl-up hl-d3 mt-7 max-w-[54ch] text-lg leading-8 text-ivory/85">
-            Expert, transparent guidance to carefully chosen developments, from the first conversation to the keys in your hand.
+          <p className="hl-up hl-d3 mt-7 max-w-[60ch] text-lg leading-8 text-ivory/85">
+            At Holistic Real Estate, we bring verified residential and commercial projects from trusted developers together in one place. Compare RERA-approved options in Gurgaon and Sohna, and make your decision with zero pressure and honest guidance from day one.
           </p>
           <div className="hl-up hl-d4 mt-9 flex flex-wrap gap-4">
             <ButtonLink href="/projects" variant="gold">Explore projects</ButtonLink>
@@ -103,7 +118,7 @@ export default async function Home() {
 
       {/* FEATURED */}
       <Container className="py-24">
-        <Reveal><SectionHead eyebrow="Featured developments" title={<>Fewer homes. <em className="text-gold-ink">Better chosen.</em></>} /></Reveal>
+        <Reveal><SectionHead eyebrow="UPCOMING PROJECTS" title="Verified Projects in Gurgaon & Sohna">Whether you need flats, independent floors, plots, or commercial property in Gurgaon & Sohna, find RERA-approved choices here.</SectionHead></Reveal>
         {featured.length ? (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{featured.map((p) => <ProjectCard key={p.slug} project={p} />)}</div>
         ) : (
@@ -117,8 +132,8 @@ export default async function Home() {
         <div className="grid border border-line bg-paper lg:grid-cols-[5fr_7fr]">
           <div className="bg-emerald p-10 text-ivory lg:p-14">
             <Eyebrow light>Your shortlist</Eyebrow>
-            <h2 className="mt-4 text-[clamp(32px,4vw,52px)] leading-[1.05]">Tell us what home means to you.</h2>
-            <p className="mt-5 max-w-[40ch] leading-8 text-ivory/80">Choose what you are looking for, and we show you confirmed projects. Prefer to talk? An adviser will call you.</p>
+            <h2 className="mt-4 text-[clamp(32px,4vw,52px)] leading-[1.05]">Find the Right Property in Gurgaon &amp; Sohna</h2>
+            <p className="mt-5 max-w-[44ch] leading-8 text-ivory/80">Select your property type and budget to view verified projects. Whether you plan to buy property in Gurgaon or explore RERA approved projects and upcoming launches. Prefer to talk? An advisor will call you.</p>
             <ButtonLink href="/contact" variant="gold" className="mt-8">Ask an advisor</ButtonLink>
           </div>
           <div className="p-10 lg:p-14">
@@ -133,7 +148,7 @@ export default async function Home() {
       {shown.map(([c, list], i) => (
         <section key={c} className={i % 2 === 0 ? "bg-ivory-2 py-24" : "py-24"}>
           <Container>
-            <Reveal><SectionHead eyebrow={categoryLabels[c]} title={categoryLabels[c]} /></Reveal>
+            <Reveal><SectionHead eyebrow={categoryLabels[c]} title={sectionCopy[c]?.[0] ?? categoryLabels[c]}>{sectionCopy[c]?.[1]}</SectionHead></Reveal>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{list.slice(0, 3).map((p) => <ProjectCard key={p.slug} project={p} />)}</div>
             <ButtonLink href={`/projects?category=${c}`} variant="outline" className="mt-9">View all {categoryLabels[c].toLowerCase()}</ButtonLink>
           </Container>
@@ -143,7 +158,7 @@ export default async function Home() {
       {/* SERVICES */}
       <section className="bg-emerald py-24 text-ivory">
         <Container>
-          <Reveal><SectionHead light eyebrow="What we do" title="Guidance at every step" /></Reveal>
+          <Reveal><SectionHead light eyebrow="How We Help You" title="Expert Guidance for Buying Property in Gurgaon & Sohna">Buying property requires the right information and guidance. At Holistic Real Estate, we help you find and compare residential and commercial properties in Gurgaon and Sohna, arrange site visits and understand essential documentation. Whether you&apos;re buying a home or investing in land, we make your property search simpler and more informed.</SectionHead></Reveal>
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {services.map(([n, t, d]) => (
               <li key={t} className="hl-rv border border-gold/30 bg-ivory/[0.03] p-8">
@@ -185,11 +200,11 @@ export default async function Home() {
 
       {/* FAQ */}
       <Container className="grid gap-12 py-24 lg:grid-cols-[5fr_7fr]">
-        <Reveal><SectionHead eyebrow="Questions" title="Good to know" /></Reveal>
+        <Reveal><SectionHead eyebrow="Questions" title="Frequently Asked Questions">Quick, honest answers about buying property in Gurgaon & Sohna with Holistic Real Estate.</SectionHead></Reveal>
         <div>
           {faqs.map(([q, a]) => (
             <details key={q} className="hl-faq hl-rv border-t border-line py-6 last:border-b">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-[26px] leading-snug">{q}<span aria-hidden="true" className="text-3xl text-gold-ink transition-transform duration-300">+</span></summary>
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-[26px] leading-snug"><h3>{q}</h3><span aria-hidden="true" className="text-3xl text-gold-ink transition-transform duration-300">+</span></summary>
               <p className="mt-4 max-w-[64ch] leading-8 text-muted">{a}</p>
             </details>
           ))}
