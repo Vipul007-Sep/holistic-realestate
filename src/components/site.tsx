@@ -24,7 +24,7 @@ export function SectionHead({ eyebrow, title, children, light = false, align = "
   );
 }
 
-export function PageHeader({ eyebrow, title, intro, bg }: { eyebrow: string; title: ReactNode; intro?: ReactNode; bg?: string }) {
+export function PageHeader({ eyebrow, title, intro, bg, children }: { eyebrow: string; title: ReactNode; intro?: ReactNode; bg?: string; children?: ReactNode }) {
   return (
     <section className="relative isolate overflow-hidden bg-emerald text-ivory">
       {bg && <Image src={`/backgrounds/${bg}.webp`} alt="" aria-hidden="true" unoptimized fill sizes="100vw" className="hl-drift -z-10 object-cover" />}
@@ -33,6 +33,7 @@ export function PageHeader({ eyebrow, title, intro, bg }: { eyebrow: string; tit
         <Eyebrow light>{eyebrow}</Eyebrow>
         <h1 className="hl-up hl-d1 mt-4 max-w-4xl text-[clamp(36px,5.4vw,72px)] leading-[1.02]">{title}</h1>
         {intro && <p className="hl-up hl-d2 mt-5 max-w-[62ch] text-lg leading-8 text-ivory/85">{intro}</p>}
+        {children}
       </Container>
     </section>
   );
