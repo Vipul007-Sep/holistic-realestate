@@ -14,12 +14,12 @@ export function DemoBanner() {
   );
 }
 
-export function SectionHead({ eyebrow, title, children, light = false }: { eyebrow: string; title: ReactNode; children?: ReactNode; light?: boolean }) {
+export function SectionHead({ eyebrow, title, children, light = false, align = "center" }: { eyebrow: string; title: ReactNode; children?: ReactNode; light?: boolean; align?: "center" | "left" }) {
   return (
-    <div className="mb-10 max-w-3xl">
+    <div className={`mb-10 max-w-3xl ${align === "center" ? "mx-auto text-center" : ""}`}>
       <Eyebrow light={light}>{eyebrow}</Eyebrow>
       <h2 className="mt-3 text-[clamp(30px,4vw,52px)] leading-[1.05]">{title}</h2>
-      {children && <p className={`mt-4 max-w-[60ch] text-[17px] leading-8 ${light ? "text-ivory/80" : "text-muted"}`}>{children}</p>}
+      {children && <p className={`mt-4 max-w-[60ch] ${align === "center" ? "mx-auto" : ""} text-[17px] leading-8 ${light ? "text-ivory/80" : "text-muted"}`}>{children}</p>}
     </div>
   );
 }
