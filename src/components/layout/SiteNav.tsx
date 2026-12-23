@@ -37,17 +37,17 @@ export function SiteNav() {
             {mainNav.map((item) => {
               const hasMenu = Boolean(item.mega || item.links);
               return (
-                <li key={item.label} className="group relative">
+                <li key={item.label} className={`group ${item.mega ? "" : "relative"}`}>
                   <Link href={item.href} className="flex items-center gap-1.5 border-b border-transparent py-1.5 text-[12.5px] font-semibold uppercase tracking-[0.14em] group-hover:border-gold group-focus-within:border-gold">
                     {item.label}
                     {hasMenu && <span aria-hidden="true" className="text-[9px] text-gold-ink">▾</span>}
                   </Link>
                   {hasMenu && (
-                    <div className={`invisible absolute top-full z-50 pt-3 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 ${item.mega ? "left-1/2 w-[780px] -translate-x-1/2" : "left-0 w-64"}`}>
+                    <div className={`invisible absolute top-full z-50 pt-3 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 ${item.mega ? "inset-x-0 mx-auto w-[980px] max-w-[calc(100vw-2rem)]" : "left-0 w-64"}`}>
                       <div className="border border-line bg-paper shadow-[0_24px_50px_rgb(58_15_28/0.18)]">
                         <div className="h-0.5 bg-gold" />
                         {item.mega ? (
-                          <div className="grid grid-cols-3 gap-8 p-8">
+                          <div className="grid grid-cols-4 gap-6 p-8">
                             {item.mega.map((g) => (
                               <div key={g.label}>
                                 <Link href={g.href} className="font-display text-[22px] leading-tight hover:text-gold-ink">{g.label}</Link>

@@ -43,6 +43,10 @@ const typePatterns: Record<string, RegExp> = {
   "serviced-apartments": /serviced/i,
   penthouse: /penthouse/i,
   "duplex-apartments": /duplex/i,
+  "industrial-plots": /industrial/i,
+  warehouses: /warehous|logistics/i,
+  factories: /factory|factories|manufactur/i,
+  "industrial-sheds": /\bsheds?\b/i,
 };
 
 export async function searchProjects(f: ProjectFilters) {
