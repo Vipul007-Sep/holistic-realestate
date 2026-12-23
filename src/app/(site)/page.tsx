@@ -150,7 +150,7 @@ export default async function Home() {
           <Container>
             <Reveal><SectionHead eyebrow={categoryLabels[c]} title={sectionCopy[c]?.[0] ?? categoryLabels[c]}>{sectionCopy[c]?.[1]}</SectionHead></Reveal>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{list.slice(0, 3).map((p) => <ProjectCard key={p.slug} project={p} />)}</div>
-            <ButtonLink href={`/projects?category=${c}`} variant="outline" className="mt-9">View all {categoryLabels[c].toLowerCase()}</ButtonLink>
+            <div className="mt-9 text-center"><ButtonLink href={`/projects?category=${c}`} variant="outline">View all {categoryLabels[c].toLowerCase()}</ButtonLink></div>
           </Container>
         </section>
       ))}
@@ -184,7 +184,7 @@ export default async function Home() {
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-emerald-deep/75" />
         <Container className="grid gap-14 lg:grid-cols-2">
           <div>
-            <Reveal><SectionHead light eyebrow="One adviser. Many developers." title={<>An adviser, <em className="text-gold">never the seller.</em></>}>We help you compare honestly, visit confidently and ask the right questions. Price, approvals and availability are always confirmed with the developer.</SectionHead></Reveal>
+            <Reveal><SectionHead light align="left" eyebrow="One adviser. Many developers." title={<>An adviser, <em className="text-gold">never the seller.</em></>}>We help you compare honestly, visit confidently and ask the right questions. Price, approvals and availability are always confirmed with the developer.</SectionHead></Reveal>
             <div className="flex flex-wrap gap-3"><ButtonLink href="/developers" variant="gold">{devs.length ? "View developers" : "Developer directory"}</ButtonLink><ButtonLink href="/partner-with-us" variant="outlineLight">Partner with us</ButtonLink></div>
           </div>
           <ol className="self-center">
@@ -200,7 +200,7 @@ export default async function Home() {
 
       {/* FAQ */}
       <Container className="grid gap-12 py-24 lg:grid-cols-[5fr_7fr]">
-        <Reveal><SectionHead eyebrow="Questions" title="Frequently Asked Questions">Quick, honest answers about buying property in Gurgaon & Sohna with Holistic Real Estate.</SectionHead></Reveal>
+        <Reveal><SectionHead align="left" eyebrow="Questions" title="Frequently Asked Questions">Quick, honest answers about buying property in Gurgaon & Sohna with Holistic Real Estate.</SectionHead></Reveal>
         <div>
           {faqs.map(([q, a]) => (
             <details key={q} className="hl-faq hl-rv border-t border-line py-6 last:border-b">
