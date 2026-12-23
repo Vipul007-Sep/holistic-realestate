@@ -130,7 +130,7 @@ export default async function Home() {
       {/* GUIDED ENQUIRY: every choice is a real link into the filtered project list */}
       <Container className="pb-24">
         <div className="grid border border-line bg-paper lg:grid-cols-[5fr_7fr]">
-          <div className="bg-emerald p-10 text-ivory lg:p-14">
+          <div className="flex flex-col items-center bg-emerald p-10 text-center text-ivory lg:p-14">
             <Eyebrow light>Your shortlist</Eyebrow>
             <h2 className="mt-4 text-[clamp(32px,4vw,52px)] leading-[1.05]">Find the Right Property in Gurgaon &amp; Sohna</h2>
             <p className="mt-5 max-w-[44ch] leading-8 text-ivory/80">Select your property type and budget to view verified projects. Whether you plan to buy property in Gurgaon or explore RERA approved projects and upcoming launches. Prefer to talk? An advisor will call you.</p>
@@ -184,8 +184,8 @@ export default async function Home() {
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-emerald-deep/75" />
         <Container className="grid gap-14 lg:grid-cols-2">
           <div>
-            <Reveal><SectionHead light align="left" eyebrow="One adviser. Many developers." title={<>An adviser, <em className="text-gold">never the seller.</em></>}>We help you compare honestly, visit confidently and ask the right questions. Price, approvals and availability are always confirmed with the developer.</SectionHead></Reveal>
-            <div className="flex flex-wrap gap-3"><ButtonLink href="/developers" variant="gold">{devs.length ? "View developers" : "Developer directory"}</ButtonLink><ButtonLink href="/partner-with-us" variant="outlineLight">Partner with us</ButtonLink></div>
+            <Reveal><SectionHead light eyebrow="One adviser. Many developers." title={<>An adviser, <em className="text-gold">never the seller.</em></>}>We help you compare honestly, visit confidently and ask the right questions. Price, approvals and availability are always confirmed with the developer.</SectionHead></Reveal>
+            <div className="flex flex-wrap justify-center gap-3"><ButtonLink href="/developers" variant="gold">{devs.length ? "View developers" : "Developer directory"}</ButtonLink><ButtonLink href="/partner-with-us" variant="outlineLight">Partner with us</ButtonLink></div>
           </div>
           <ol className="self-center">
             {steps.map(([n, t, d]) => (
@@ -199,9 +199,9 @@ export default async function Home() {
       </section>
 
       {/* FAQ */}
-      <Container className="grid gap-12 py-24 lg:grid-cols-[5fr_7fr]">
-        <Reveal><SectionHead align="left" eyebrow="Questions" title="Frequently Asked Questions">Quick, honest answers about buying property in Gurgaon & Sohna with Holistic Real Estate.</SectionHead></Reveal>
-        <div>
+      <Container className="py-24">
+        <Reveal><SectionHead eyebrow="Questions" title="Frequently Asked Questions">Quick, honest answers about buying property in Gurgaon & Sohna with Holistic Real Estate.</SectionHead></Reveal>
+        <div className="mx-auto max-w-3xl">
           {faqs.map(([q, a]) => (
             <details key={q} className="hl-faq hl-rv border-t border-line py-6 last:border-b">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-[26px] leading-snug"><h3>{q}</h3><span aria-hidden="true" className="text-3xl text-gold-ink transition-transform duration-300">+</span></summary>

@@ -116,7 +116,7 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
       </Container>
 
       <section id="visit" className="bg-ivory-2 py-16"><Container className="grid gap-10 lg:grid-cols-2">
-        <SectionHead align="left" eyebrow="Site visit" title="See it in person">Choose a date and we will coordinate the visit with the developer&apos;s sales team.</SectionHead>
+        <SectionHead eyebrow="Site visit" title="See it in person">Choose a date and we will coordinate the visit with the developer&apos;s sales team.</SectionHead>
         <div className="rounded-[22px] bg-paper p-6"><EnquiryForm kind="site-visit" project={p.name} /></div></Container></section>
 
       {similar.length > 0 && (<Container className="py-16"><SectionHead eyebrow="Similar projects" title="You may also consider" />
