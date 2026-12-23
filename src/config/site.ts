@@ -65,17 +65,17 @@ export const mainNav: NavItem[] = [
         { label: "Commercial Plots", href: t(null, "commercial-plots") },
         { label: "SCO Plots", href: t(null, "sco-plots") },
       ] },
-      { label: "Other Property", href: "/projects", links: [
-        { label: "Studio Apartments", href: t(null, "studio-apartments") },
-        { label: "Serviced Apartments", href: t(null, "serviced-apartments") },
-        { label: "Penthouse", href: t(null, "penthouse") },
-        { label: "Duplex Apartments", href: t(null, "duplex-apartments") },
-      ] },
       { label: "Industrial", href: "/projects?type=industrial-plots", links: [
         { label: "Industrial Plots", href: t(null, "industrial-plots") },
         { label: "Warehouses", href: t(null, "warehouses") },
         { label: "Factories", href: t(null, "factories") },
         { label: "Industrial Sheds", href: t(null, "industrial-sheds") },
+      ] },
+      { label: "Other Property", href: "/projects", links: [
+        { label: "Studio Apartments", href: t(null, "studio-apartments") },
+        { label: "Serviced Apartments", href: t(null, "serviced-apartments") },
+        { label: "Penthouse", href: t(null, "penthouse") },
+        { label: "Duplex Apartments", href: t(null, "duplex-apartments") },
       ] },
     ],
   },
