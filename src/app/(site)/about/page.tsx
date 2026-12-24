@@ -31,7 +31,7 @@ const stats = [
   ["2", "Key Markets", "Gurgaon & Sohna"],
 ];
 
-const copy = "mx-auto mt-5 max-w-[68ch] text-[17px] leading-8 text-muted";
+const copy = "mx-auto mt-5 max-w-4xl text-[17px] leading-8 text-muted";
 
 export default function About() {
   return (
