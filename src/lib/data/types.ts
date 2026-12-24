@@ -29,8 +29,18 @@ export type Developer = {
   partnershipConfirmed: boolean;
 };
 
+/** One block of a project page: a heading with paragraphs, bullets and/or a small table. */
+export type ContentSection = { title: string; paragraphs?: string[]; bullets?: string[]; table?: { head: string[]; rows: string[][] } };
+export type Faq = { q: string; a: string };
+
 export type Project = {
   slug: string;
+  /** Page H1 and SEO fields from the content documents. Optional. */
+  headline?: string;
+  metaTitle?: string;
+  metaDescription?: string;
+  sections?: ContentSection[];
+  faqs?: Faq[];
   name: string;
   developerSlug: string;
   city: string;
