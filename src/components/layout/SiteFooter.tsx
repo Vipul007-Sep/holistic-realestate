@@ -31,10 +31,17 @@ export function SiteFooter() {
           <FooterList
             title="Explore"
             items={[
-              { label: "Properties", href: "/projects" },
-              { label: "Projects", href: "/projects" },
-              { label: "Developers", href: "/developers" },
-              { label: "Locations", href: "/locations" },
+              { label: "High Rise Apartments", href: "/projects?category=residential&type=high-rise-apartments" },
+              { label: "Independent Floors", href: "/projects?category=residential&type=independent-floors" },
+              { label: "Residential Plots", href: "/projects?category=plots" },
+              { label: "Villas", href: "/projects?category=villas" },
+              { label: "Commercial Shops", href: "/projects?category=commercial&type=commercial-shops" },
+              { label: "Commercial Plots", href: "/projects?type=commercial-plots" },
+              { label: "SCO Plots", href: "/projects?type=sco-plots" },
+              { label: "Industrial Plots", href: "/projects?type=industrial-plots" },
+              { label: "Studio Apartments", href: "/projects?type=studio-apartments" },
+              { label: "New Launch Projects", href: "/projects?sort=updated" },
+              { label: "Upcoming Projects", href: "/projects?status=upcoming" },
               { label: "Blogs", href: "/blogs" },
             ]}
           />
